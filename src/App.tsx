@@ -16,7 +16,10 @@ import ComingSoon from './pages/ComingSoon';
 
 export default function App() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    // Braces matter: newer Chrome returns a Promise from scrollTo, and React would treat it as a cleanup function.
+    window.scrollTo(0, 0);
+  }, [pathname]);
   // Anything that names Firm as the candidate's interview only shows after sign-in.
   const signedIn = !!useProgress().email;
   useEffect(() => {

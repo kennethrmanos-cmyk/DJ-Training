@@ -13,15 +13,15 @@ Other commands: `npm test` runs the automated tests. `npm run build` checks type
 
 ## Put it online (GitHub Pages)
 
-1. On github.com, create a new **empty** repository named `dj-training`. Don't add a README, .gitignore or license, because this folder already has them.
+1. On github.com, create a new **empty** repository named `DJ-Training`. Don't add a README, .gitignore or license, because this folder already has them.
 2. In this folder, connect it and push (replace `YOUR-USERNAME`):
    ```
-   git remote add origin https://github.com/YOUR-USERNAME/dj-training.git
+   git remote add origin https://github.com/YOUR-USERNAME/DJ-Training.git
    git push -u origin main
    ```
 3. In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 4. Open the **Actions** tab. The "Deploy to GitHub Pages" run takes about a minute. Your link is
-   **https://YOUR-USERNAME.github.io/dj-training/**. Bookmark it on your phone and laptop, or add it to your phone's home screen.
+   **https://YOUR-USERNAME.github.io/DJ-Training/**. Bookmark it on your phone and laptop, or add it to your phone's home screen.
 
 Every push to `main` redeploys automatically.
 
@@ -30,8 +30,8 @@ Every push to `main` redeploys automatically.
 1. Sign up at supabase.com and create a **New project**. Any name and region (pick US East) and a strong database password will do.
 2. **SQL Editor → New query**: paste the contents of `supabase/schema.sql` and click **Run**. This creates the `progress` table and the security rules that let only you read or write your row.
 3. **Authentication → URL Configuration**:
-   - Site URL: `https://YOUR-USERNAME.github.io/dj-training/`
-   - Redirect URLs: add `https://YOUR-USERNAME.github.io/dj-training/**` and `http://localhost:5173/**`
+   - Site URL: `https://YOUR-USERNAME.github.io/DJ-Training/`
+   - Redirect URLs: add `https://YOUR-USERNAME.github.io/DJ-Training/**` and `http://localhost:5173/**`
 4. **Authentication → Emails → Magic Link** template: add a line such as `Or enter this code: {{ .Token }}`. On a phone, the email app sometimes opens links in its own browser; the code lets you sign in to the app where you actually use it.
 5. **Project Settings → API**: copy the **Project URL** and the **anon public** key. Never use the `service_role` key in this app.
 6. Add the two values in both places:

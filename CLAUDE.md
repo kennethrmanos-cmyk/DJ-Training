@@ -29,7 +29,7 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - The deployed app loads them only after sign-in; signed out, those screens show public generic content (question, why they ask it, tip) plus "Sign in to see your answers".
 - Before each commit, check `git status` for anything personal.
 - Signed out, the UI is generic "DeepJudge Training": no interview banner, no "Firm" title, "confirm with the firm" tags. Anything naming Firm as the interview firm renders only when signed in (`useSignedIn()`). Flashcards: keep `definition` firm-neutral; put Firm-specific detail in `firmNote`, and set `firmOnly: true` for cards entirely about Firm. Use `useVisibleCards()` rather than importing `flashcards` directly in pages.
-- This hides things on screen only. The public repo and JS bundle still contain the strings (and the URL is `/dj-training/`).
+- This hides things on screen only. The public repo and JS bundle still contain the strings (the repo was renamed to DJ-Training so the URL doesn't name the firm).
 
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).

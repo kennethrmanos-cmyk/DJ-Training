@@ -1,6 +1,7 @@
 import type { Progress } from './types';
 import { emptyProgress, normalize } from './progress';
 
+// Don't rename this key: existing progress on your devices is stored under it.
 const KEY = 'dj-training-progress-v1';
 
 /** Loads progress from this browser. Never throws: bad or missing data gives a fresh start. */
