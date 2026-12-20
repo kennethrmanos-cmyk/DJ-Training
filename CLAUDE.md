@@ -22,6 +22,13 @@ An interactive training app for the candidate's second-round interview for **Leg
 - `src/state/`: `ProgressContext.tsx` (`useProgress()`: progress, update, sync status, auth), `sessionSources.ts` (tells the session builder which lessons/tickets/drills exist; fill in as phases add content).
 - `src/pages/`, `src/components/`, `src/nav.ts` (sections and the phase that delivers each).
 
+## Private content (never in the public repo)
+The repo is public (free GitHub Pages). Personal interview content — STAR answers, the candidate's background, notes about the Firm interviewers, the "why Firm" pitch, the 30-60-90 plan — must NOT go in `src/content/` or any committed file.
+- Source files live in `src/private/` (git-ignored) on the laptop only.
+- They're uploaded to the Supabase `private_content` table (RLS: owner only, key + JSON per item) from the app while signed in, using the user's own session (no service key).
+- The deployed app loads them only after sign-in; signed out, those screens show public generic content (question, why they ask it, tip) plus "Sign in to see your answers".
+- Before each commit, check `git status` for anything personal.
+
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).
 - Activities launched from a daily session get `?step=<id>`; call `markStepDone` when finished. Use `setResume` and `clearResume` for "Continue where you left off".

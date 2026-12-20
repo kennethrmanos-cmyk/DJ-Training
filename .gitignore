@@ -7,3 +7,6 @@ dist
 
 # The original brief has personal details; keep it local (the GitHub repo will be public).
 Private_Brief_Claude_Code_Prompt.md
+
+# Personal interview content: uploaded to Supabase, never committed.
+src/private/
