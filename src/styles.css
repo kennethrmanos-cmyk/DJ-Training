@@ -266,3 +266,5 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+.hero-link { color: #fff; font-weight: 700; }
+.fc-firm { border-left-color: var(--navy); }

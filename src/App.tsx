@@ -1,5 +1,6 @@
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useProgress } from './state/ProgressContext';
 import { NAV, PHONE_TABS } from './nav';
 import { CURRENT_PHASE } from './content';
 import SyncBadge from './components/SyncBadge';
@@ -16,6 +17,11 @@ import ComingSoon from './pages/ComingSoon';
 export default function App() {
   const { pathname } = useLocation();
   useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // Anything that names Firm as the candidate's interview only shows after sign-in.
+  const signedIn = !!useProgress().email;
+  useEffect(() => {
+    document.title = signedIn ? 'Firm DeepJudge Training' : 'DeepJudge Training';
+  }, [signedIn]);
 
   return (
     <div className="shell">
@@ -23,7 +29,7 @@ export default function App() {
         <NavLink to="/" className="brand">
           <span className="brand-mark">DJ</span>
           <span className="brand-text">
-            Firm DeepJudge <span className="brand-sub">Training</span>
+            {signedIn ? 'Firm DeepJudge' : 'DeepJudge'} <span className="brand-sub">Training</span>
           </span>
         </NavLink>
         <SyncBadge />

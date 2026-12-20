@@ -1,7 +1,8 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useProgress } from '../state/ProgressContext';
-import { decks, flashcards } from '../content';
+import { decks } from '../content';
+import { useVisibleCards } from '../state/useCards';
 import { buildFlashQuiz } from '../lib/flashQuiz';
 import { AREA_LABELS, dueReviewIds, recordQuiz, scoreQuiz } from '../lib/scoring';
 import { clearResume, markStepDone, setResume } from '../lib/activity';
@@ -16,6 +17,7 @@ export default function QuizPage() {
   const n = Math.max(1, Number(params.get('n')) || 5);
   const step = params.get('step');
   const { progress, update } = useProgress();
+  const flashcards = useVisibleCards();
   const route = `/quiz?${params.toString()}`;
 
   const [questions] = useState(() => {

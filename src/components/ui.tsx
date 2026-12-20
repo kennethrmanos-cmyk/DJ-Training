@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Device } from '../lib/types';
+import { useProgress } from '../state/ProgressContext';
 
 export function ProgressBar({ value, label }: { value: number; label?: string }) {
   const pct = Math.round(Math.min(1, Math.max(0, value)) * 100);
@@ -19,9 +20,14 @@ export function DeviceTag({ device }: { device: Device }) {
 }
 
 export function ConfirmFirm() {
-  return (
+  const signedIn = !!useProgress().email;
+  return signedIn ? (
     <span className="tag tag-confirm" title="We don't know Firm's exact setup. Ask on interview day.">
       Typical setup: confirm at Firm
+    </span>
+  ) : (
+    <span className="tag tag-confirm" title="Setups vary from firm to firm.">
+      Typical setup: confirm with the firm
     </span>
   );
 }

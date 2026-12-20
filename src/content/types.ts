@@ -14,6 +14,10 @@ export interface Flashcard {
   example?: string;
   /** True when the detail depends on Firm's own setup, which we haven't confirmed. */
   confirmAtFirm?: boolean;
+  /** Firm-specific detail. Shown only when signed in, so the public site doesn't name the interview firm. */
+  firmNote?: string;
+  /** The whole card is about Firm: hidden entirely when signed out. */
+  firmOnly?: boolean;
 }
 
 export interface Deck {

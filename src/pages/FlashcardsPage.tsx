@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useProgress } from '../state/ProgressContext';
-import { decks, flashcards } from '../content';
+import { decks } from '../content';
+import { useVisibleCards } from '../state/useCards';
 import { getEntry } from '../lib/progress';
 import { isMastered } from '../lib/srs';
 import { Card, DeviceTag, ProgressBar } from '../components/ui';
 
 export default function FlashcardsPage() {
   const { progress } = useProgress();
+  const flashcards = useVisibleCards();
   const now = Date.now();
   return (
     <div className="stack">

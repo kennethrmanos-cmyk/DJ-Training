@@ -28,6 +28,8 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - They're uploaded to the Supabase `private_content` table (RLS: owner only, key + JSON per item) from the app while signed in, using the user's own session (no service key).
 - The deployed app loads them only after sign-in; signed out, those screens show public generic content (question, why they ask it, tip) plus "Sign in to see your answers".
 - Before each commit, check `git status` for anything personal.
+- Signed out, the UI is generic "DeepJudge Training": no interview banner, no "Firm" title, "confirm with the firm" tags. Anything naming Firm as the interview firm renders only when signed in (`useSignedIn()`). Flashcards: keep `definition` firm-neutral; put Firm-specific detail in `firmNote`, and set `firmOnly: true` for cards entirely about Firm. Use `useVisibleCards()` rather than importing `flashcards` directly in pages.
+- This hides things on screen only. The public repo and JS bundle still contain the strings (and the URL is `/dj-training/`).
 
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).

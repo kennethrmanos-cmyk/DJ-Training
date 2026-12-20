@@ -22,7 +22,8 @@ const PRACTICE_FOR: Record<Area, { route: string; label: string }> = {
 };
 
 export default function Dashboard() {
-  const { progress, update } = useProgress();
+  const { progress, update, email, syncConfigured } = useProgress();
+  const signedIn = !!email;
   const isPhone = useIsPhone();
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -57,6 +58,7 @@ export default function Dashboard() {
 
   return (
     <div className="stack">
+      {signedIn ? (
       <section className="hero">
         <div className="hero-label">Second-round interview · the firm</div>
         {cd.past ? (
@@ -72,6 +74,19 @@ export default function Dashboard() {
           Eastern · the firm's office
         </div>
       </section>
+      ) : (
+        <section className="hero">
+          <div className="hero-count">DeepJudge Training</div>
+          <div className="hero-sub">
+            Practice DeepJudge search, support tickets, admin and training skills.{' '}
+            {syncConfigured && (
+              <Link to="/settings" className="hero-link">
+                Sign in
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
 
       {resume && (
         <Link to={resume.route} className="continue">

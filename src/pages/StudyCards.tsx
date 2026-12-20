@@ -1,7 +1,8 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useProgress } from '../state/ProgressContext';
-import { cardsById, decks, flashcards } from '../content';
+import { cardsById, decks } from '../content';
+import { useSignedIn, useVisibleCards } from '../state/useCards';
 import { getEntry, setEntry } from '../lib/progress';
 import { pickCards, reviewCard } from '../lib/srs';
 import { clearResume, markStepDone, setResume } from '../lib/activity';
@@ -14,6 +15,8 @@ export default function StudyCards() {
   const n = Math.max(1, Number(params.get('n')) || 15);
   const step = params.get('step');
   const { progress, update } = useProgress();
+  const flashcards = useVisibleCards();
+  const signedIn = useSignedIn();
   const route = `/cards/study?${params.toString()}`;
   const deckTitle = deck === 'all' ? 'All decks' : decks.find((d) => d.id === deck)?.title ?? 'Flashcards';
 
@@ -105,6 +108,7 @@ export default function StudyCards() {
             <span className="fc-term-sm">{card.term}</span>
             <span>{card.definition}</span>
             {card.example && <span className="fc-example">{card.example}</span>}
+            {signedIn && card.firmNote && <span className="fc-example fc-firm">At Firm: {card.firmNote}</span>}
             {card.confirmAtFirm && <ConfirmFirm />}
           </span>
         )}
