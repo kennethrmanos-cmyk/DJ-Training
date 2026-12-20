@@ -1,0 +1,38 @@
+# Firm DeepJudge Training Simulator
+
+## Goal
+An interactive training app for the candidate's second-round interview for **Legal Technology Platform Administrator (DeepJudge)** at the firm (Firm), **Tue interview day, 2026, 3:00 PM ET**. It simulates the job (Tier 1 DeepJudge support, admin, training, adoption) rather than being a static manual. The original brief, with all facts about Firm, DeepJudge and the candidate's background, is `Private_Brief_Claude_Code_Prompt.md` (kept local, git-ignored, because the repo is public). Re-read its facts sections before finishing any content phase; never present a guess about Firm's setup as fact (mark it "Typical setup: confirm at Firm").
+
+## Stack
+- Vite + React + TypeScript, plain CSS (`src/styles.css`; theme colors are CSS variables at the top).
+- React Router in hash mode (`/#/plan`), so it works on GitHub Pages. `base: './'` in `vite.config.ts`.
+- Progress: one `Progress` object (`src/lib/types.ts`) saved to localStorage, then synced to Supabase (one `progress` table with RLS, `supabase/schema.sql`). Every entry is `{ v, t }` (value, timestamp); `mergeProgress` takes the newest per entry. `resetAt` makes resets spread to all devices. XP is derived, never stored.
+- Sign-in: Supabase email magic link (PKCE) or 6-digit code. Only the public anon key, from `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (`.env` locally, GitHub Actions secrets for Pages). Without them the app runs local-only.
+- Tests: Vitest, `src/lib/*.test.ts` (pure logic only).
+
+## Commands
+- `npm install`, then `npm run dev` (http://localhost:5173)
+- `npm test`: runs the Vitest tests
+- `npm run build`: type-check and build to `dist/`
+- Deploy: push to `main`; `.github/workflows/deploy.yml` tests, builds and publishes to Pages.
+
+## Where things live
+- `src/content/`: all training content (flashcards, tracks, study-plan items; later lessons, tickets, interview questions, simulator documents). Add content here; components read it. `CURRENT_PHASE` in `src/content/index.ts` controls "coming soon" labels.
+- `src/lib/`: pure logic: `scoring.ts` (XP, ranks, quizzes, weakest area), `srs.ts`, `planner.ts`, `session.ts` (time-budget sessions, at least 50% DeepJudge), `merge.ts`, `sync.ts`, `storage.ts`, `activity.ts`.
+- `src/state/`: `ProgressContext.tsx` (`useProgress()`: progress, update, sync status, auth), `sessionSources.ts` (tells the session builder which lessons/tickets/drills exist; fill in as phases add content).
+- `src/pages/`, `src/components/`, `src/nav.ts` (sections and the phase that delivers each).
+
+## Conventions
+- Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).
+- Activities launched from a daily session get `?step=<id>`; call `markStepDone` when finished. Use `setResume` and `clearResume` for "Continue where you left off".
+- Mark activities 📱 phone or 💻 laptop (`device`). Never block content by device.
+- All simulator documents, names and matters are fictional; label the simulator as a mock-up.
+- Commit at the end of each phase.
+
+## Build phases
+1. ✅ Foundation: dashboard, XP/ranks, pacing picker, study plan, starter flashcards, quiz, glossary, sync, Pages deploy, tests.
+2. DeepJudge Academy 1–5 (from the public DeepJudge guide pages, cited) and the Resources page.
+3. Search Simulator and Academy 6–10.
+4. Ticket Desk (30+ tickets, at least 70% DeepJudge, 24-hour response standard), plus Interview Prep question bank, 60-second explainer and demo script.
+5. Levels 1, 3 and 4, 150+ flashcards, glossary, then role plays, pitch builder, 30-60-90, questions to ask, final exam and mock interview day.
+6. Polish, accessibility, fact-check, README on adding content.

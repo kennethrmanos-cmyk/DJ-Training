@@ -1,0 +1,52 @@
+# Firm DeepJudge Training Simulator
+
+A phone-and-laptop training app for the Legal Technology Platform Administrator (DeepJudge) interview at the firm.
+The DeepJudge Search Simulator (coming in Phase 3) is a practice mock-up, not the real product. All of its documents, names and matters are fictional.
+
+## Run it on your laptop
+
+1. Check Node.js: open a terminal and run `node -v`. Any version 20 or newer is fine. If it's missing, install the LTS version from nodejs.org.
+2. In this folder, run `npm install` once. It downloads the libraries the app uses into `node_modules/`.
+3. Run `npm run dev` and open http://localhost:5173. Press `Ctrl+C` in the terminal to stop it.
+
+Other commands: `npm test` runs the automated tests. `npm run build` checks types and builds the site into `dist/`.
+
+## Put it online (GitHub Pages)
+
+1. On github.com, create a new **empty** repository named `dj-training`. Don't add a README, .gitignore or license, because this folder already has them.
+2. In this folder, connect it and push (replace `YOUR-USERNAME`):
+   ```
+   git remote add origin https://github.com/YOUR-USERNAME/dj-training.git
+   git push -u origin main
+   ```
+3. In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+4. Open the **Actions** tab. The "Deploy to GitHub Pages" run takes about a minute. Your link is
+   **https://YOUR-USERNAME.github.io/dj-training/**. Bookmark it on your phone and laptop, or add it to your phone's home screen.
+
+Every push to `main` redeploys automatically.
+
+## Turn on sync (Supabase, free)
+
+1. Sign up at supabase.com and create a **New project**. Any name and region (pick US East) and a strong database password will do.
+2. **SQL Editor → New query**: paste the contents of `supabase/schema.sql` and click **Run**. This creates the `progress` table and the security rules that let only you read or write your row.
+3. **Authentication → URL Configuration**:
+   - Site URL: `https://YOUR-USERNAME.github.io/dj-training/`
+   - Redirect URLs: add `https://YOUR-USERNAME.github.io/dj-training/**` and `http://localhost:5173/**`
+4. **Authentication → Emails → Magic Link** template: add a line such as `Or enter this code: {{ .Token }}`. On a phone, the email app sometimes opens links in its own browser; the code lets you sign in to the app where you actually use it.
+5. **Project Settings → API**: copy the **Project URL** and the **anon public** key. Never use the `service_role` key in this app.
+6. Add the two values in both places:
+   - Locally: copy `.env.example` to `.env`, paste them in, and restart `npm run dev`.
+   - GitHub: **Settings → Secrets and variables → Actions → New repository secret**: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Then rerun the deploy from the **Actions** tab.
+7. In the app, open **Sync & settings**, enter your email and sign in on each device with the same email.
+8. Optional hardening: after you've signed in once, go to **Authentication → Sign In / Providers** and turn off **Allow new users to sign up**, so nobody else can create accounts in your project.
+
+How sync works: everything saves to the device first, so it works offline. When you're online and signed in, changes upload within a couple of seconds, and the app checks for changes from your other device when it opens, comes back to the foreground, or every minute. If both devices changed the same thing, the newest change wins. The badge at the top shows **Synced**, **Saving…**, **Offline** or **This device only**.
+
+## Adding content
+
+All content lives in `src/content/` as TypeScript data files. You don't need to touch the components.
+
+- **Flashcards:** add an object to the right file in `src/content/flashcards/`. The id must start with the deck prefix (`dj-`, `legal-`, `tech-`, `support-`) and be unique. `npm test` checks this.
+- **Study plan items:** `src/content/studyPlan.ts`. Priority 1 items are the last to be dropped when time runs short.
+
+Later phases add lessons, tickets, interview questions and simulator documents in the same way, and this section will grow to cover them.

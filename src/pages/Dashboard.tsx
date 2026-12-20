@@ -1,0 +1,219 @@
+import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useProgress } from '../state/ProgressContext';
+import { useIsPhone } from '../state/useIsPhone';
+import { sessionSources } from '../state/sessionSources';
+import { countdown, INTERVIEW_AT, isoDate, PLAN_END } from '../lib/dates';
+import { AREA_LABELS, RANKS, rankFor, totalXp, weakestArea, areaScores } from '../lib/scoring';
+import { BUDGETS, buildSession } from '../lib/session';
+import { buildPlan } from '../lib/planner';
+import { liveEntries, setSingle } from '../lib/progress';
+import { withStep } from '../lib/activity';
+import { CURRENT_PHASE, planItems, tracks } from '../content';
+import type { Area, TimeBudget } from '../lib/types';
+import { Card, DeviceTag, PhaseNote, ProgressBar } from '../components/ui';
+
+const PRACTICE_FOR: Record<Area, { route: string; label: string }> = {
+  deepjudge: { route: '/cards/study?deck=deepjudge&n=15', label: 'Study DeepJudge flashcards' },
+  support: { route: '/cards/study?deck=support&n=10', label: 'Study IT support & ticketing flashcards' },
+  tech: { route: '/cards/study?deck=tech&n=10', label: 'Study law firm tech flashcards' },
+  legal: { route: '/cards/study?deck=legal&n=10', label: 'Study legal & insurance flashcards' },
+  interview: { route: '/quiz?area=deepjudge&n=5', label: 'Take a DeepJudge quiz (interview prep arrives in Phase 4)' },
+};
+
+export default function Dashboard() {
+  const { progress, update } = useProgress();
+  const isPhone = useIsPhone();
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const today = isoDate(new Date(now));
+  const cd = countdown(now);
+  const xp = totalXp(progress);
+  const rank = rankFor(xp);
+  const weakest = weakestArea(progress);
+  const scores = areaScores(progress);
+  const session = progress.session.v?.date === today ? progress.session.v : null;
+  const resume = progress.resume.v;
+
+  const plan = useMemo(() => {
+    const done = new Set(liveEntries(progress, 'planItems').filter(([, d]) => d).map(([id]) => id));
+    const statuses = Object.fromEntries(liveEntries(progress, 'plan'));
+    return buildPlan({ today, items: planItems, done, statuses, dailyMinutes: progress.settings.v.dailyMinutes });
+  }, [progress, today]);
+  const todayPlan = plan.days.find((d) => d.isToday);
+
+  const lessonsDone = new Set(liveEntries(progress, 'lessons').filter(([, d]) => d).map(([id]) => id));
+
+  function pickBudget(budget: TimeBudget) {
+    const s = buildSession({ date: today, budget, isPhone, weakest: weakest.area, sources: sessionSources(progress) });
+    update((p) => setSingle(p, 'session', s));
+  }
+
+  const practice = PRACTICE_FOR[weakest.area];
+
+  return (
+    <div className="stack">
+      <section className="hero">
+        <div className="hero-label">Second-round interview · the firm</div>
+        {cd.past ? (
+          <div className="hero-count">Interview day is here. Good luck!</div>
+        ) : (
+          <div className="hero-count" aria-live="polite">
+            <span className="big">{cd.days}</span> days <span className="big">{cd.hours}</span> hrs{' '}
+            <span className="big">{cd.minutes}</span> min
+          </div>
+        )}
+        <div className="hero-sub">
+          {new Date(INTERVIEW_AT).toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })}{' '}
+          Eastern · the firm's office
+        </div>
+      </section>
+
+      {resume && (
+        <Link to={resume.route} className="continue">
+          <span>
+            <strong>Continue where you left off</strong>
+            <br />
+            {resume.label}
+          </span>
+          <span aria-hidden>→</span>
+        </Link>
+      )}
+
+      <Card title="How much time do you have today?">
+        <div className="budget-grid">
+          {(Object.keys(BUDGETS) as TimeBudget[]).map((b) => (
+            <button key={b} className={`budget ${session?.budget === b ? 'active' : ''}`} onClick={() => pickBudget(b)}>
+              <strong>{BUDGETS[b].label}</strong>
+              <span>{BUDGETS[b].minutes}</span>
+              <small>{BUDGETS[b].detail}</small>
+            </button>
+          ))}
+        </div>
+        {session ? (
+          <>
+            <ol className="steps">
+              {session.steps.map((s) => (
+                <li key={s.id} className={s.done ? 'done' : ''}>
+                  <Link to={withStep(s.route, s.id)} className="step-link">
+                    <span className="check" aria-label={s.done ? 'Done' : 'Not done'}>
+                      {s.done ? '✓' : ''}
+                    </span>
+                    <span className="step-body">
+                      <span>{s.title}</span>
+                      <span className="step-meta">
+                        ~{s.minutes} min · <DeviceTag device={s.device} />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            {session.steps.every((s) => s.done) && <p className="good">Session complete. Nice work. Anything more today is a bonus.</p>}
+            {CURRENT_PHASE < 4 && (
+              <p className="muted small">
+                Lessons, tickets and interview drills join these sessions as they're built. Until then, sessions use flashcards
+                and quizzes. At least half of every session is DeepJudge.
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="muted small">Pick one and I'll build today's session to fit. No time today? That's fine: the plan rebalances.</p>
+        )}
+      </Card>
+
+      <Card title="Today's suggested practice">
+        <p>
+          {weakest.samples === 0 ? (
+            <>Start with <strong>{AREA_LABELS[weakest.area]}</strong>. It's the heart of the job.</>
+          ) : (
+            <>
+              Your weakest area right now is <strong>{AREA_LABELS[weakest.area]}</strong> ({Math.round(weakest.score * 100)}%).
+            </>
+          )}
+        </p>
+        <Link className="btn" to={practice.route}>
+          {practice.label}
+        </Link>
+      </Card>
+
+      <Card title="Your rank">
+        <div className="rank-row">
+          <div>
+            <div className="rank-name">{rank.name}</div>
+            <div className="muted">{xp.toLocaleString()} XP</div>
+          </div>
+          {rank.next && (
+            <div className="muted small right">
+              {(rank.next.min - xp).toLocaleString()} XP to
+              <br />
+              {rank.next.name}
+            </div>
+          )}
+        </div>
+        <ProgressBar value={rank.toNext} label="Progress to next rank" />
+        <ol className="ladder">
+          {RANKS.map((r, i) => (
+            <li key={r.name} className={i <= rank.index ? 'reached' : ''}>
+              {r.name}
+            </li>
+          ))}
+        </ol>
+      </Card>
+
+      <Card title="Progress by level">
+        <ul className="tracks">
+          {tracks.map((t) => {
+            const done = t.lessonIds.filter((id) => lessonsDone.has(id)).length;
+            const total = t.lessonIds.length;
+            return (
+              <li key={t.id}>
+                <div className="track-head">
+                  <span>{t.title}</span>
+                  {total ? <span className="muted small">{done}/{total} lessons</span> : <PhaseNote phase={t.phase} />}
+                </div>
+                <ProgressBar value={total ? done / total : 0} label={t.title} />
+              </li>
+            );
+          })}
+        </ul>
+        <h3 className="mini-title">Skill by area</h3>
+        <ul className="tracks">
+          {scores.map((s) => (
+            <li key={s.area}>
+              <div className="track-head">
+                <span>{AREA_LABELS[s.area]}</span>
+                <span className="muted small">{s.samples ? `${Math.round(s.score * 100)}%` : 'not started'}</span>
+              </div>
+              <ProgressBar value={s.score} label={AREA_LABELS[s.area]} />
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <Card title="Today in your study plan">
+        {today > PLAN_END ? (
+          <p>The study plan is finished. You're ready.</p>
+        ) : todayPlan && todayPlan.items.length ? (
+          <ul className="plain">
+            {todayPlan.items.map((i) => (
+              <li key={i.id}>
+                {i.title} <span className="muted small">~{i.minutes} min</span>{' '}
+                {i.phase > CURRENT_PHASE && <PhaseNote phase={i.phase} />}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">Nothing scheduled today. Rest, or do a quick hit if you feel like it.</p>
+        )}
+        <Link to="/plan" className="btn btn-secondary">
+          Open the study plan
+        </Link>
+      </Card>
+    </div>
+  );
+}

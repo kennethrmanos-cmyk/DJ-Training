@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+
+# The original brief has personal details; keep it local (the GitHub repo will be public).
+Private_Brief_Claude_Code_Prompt.md

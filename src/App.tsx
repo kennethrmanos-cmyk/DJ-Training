@@ -1,0 +1,79 @@
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NAV, PHONE_TABS } from './nav';
+import { CURRENT_PHASE } from './content';
+import SyncBadge from './components/SyncBadge';
+import Dashboard from './pages/Dashboard';
+import PlanPage from './pages/PlanPage';
+import FlashcardsPage from './pages/FlashcardsPage';
+import StudyCards from './pages/StudyCards';
+import QuizPage from './pages/QuizPage';
+import GlossaryPage from './pages/GlossaryPage';
+import SettingsPage from './pages/SettingsPage';
+import MorePage from './pages/MorePage';
+import ComingSoon from './pages/ComingSoon';
+
+export default function App() {
+  const { pathname } = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
+
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <NavLink to="/" className="brand">
+          <span className="brand-mark">DJ</span>
+          <span className="brand-text">
+            Firm DeepJudge <span className="brand-sub">Training</span>
+          </span>
+        </NavLink>
+        <SyncBadge />
+      </header>
+
+      <nav className="sidebar" aria-label="Main">
+        {NAV.map((n) => (
+          <NavLink key={n.path} to={n.path} end={n.path === '/'} className="side-link">
+            <span aria-hidden>{n.icon}</span> {n.label}
+            {n.phase > CURRENT_PHASE && <span className="soon">soon</span>}
+          </NavLink>
+        ))}
+      </nav>
+
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/plan" element={<PlanPage />} />
+          <Route path="/cards" element={<FlashcardsPage />} />
+          <Route path="/cards/study" element={<StudyCards />} />
+          <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/glossary" element={<GlossaryPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/more" element={<MorePage />} />
+          {NAV.filter((n) => n.phase > CURRENT_PHASE).map((n) => (
+            <Route key={n.path} path={n.path} element={<ComingSoon item={n} />} />
+          ))}
+          <Route path="*" element={<Dashboard />} />
+        </Routes>
+      </main>
+
+      <nav className="bottombar" aria-label="Main">
+        {PHONE_TABS.map((path) => {
+          const n = NAV.find((x) => x.path === path)!;
+          return (
+            <NavLink key={path} to={path} end={path === '/'} className="tab">
+              <span className="tab-icon" aria-hidden>
+                {n.icon}
+              </span>
+              <span>{n.label === 'Study plan' ? 'Plan' : n.label === 'Quick quiz' ? 'Quiz' : n.label === 'Flashcards' ? 'Cards' : n.label}</span>
+            </NavLink>
+          );
+        })}
+        <NavLink to="/more" className="tab">
+          <span className="tab-icon" aria-hidden>
+            ☰
+          </span>
+          <span>More</span>
+        </NavLink>
+      </nav>
+    </div>
+  );
+}
