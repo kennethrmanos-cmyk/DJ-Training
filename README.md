@@ -32,8 +32,8 @@ Every push to `main` redeploys automatically.
 3. **Authentication → URL Configuration**:
    - Site URL: `https://YOUR-USERNAME.github.io/DJ-Training/`
    - Redirect URLs: add `https://YOUR-USERNAME.github.io/DJ-Training/**` and `http://localhost:5173/**`
-4. **Authentication → Emails → Magic Link** template: add a line such as `Or enter this code: {{ .Token }}`. On a phone, the email app sometimes opens links in its own browser; the code lets you sign in to the app where you actually use it.
-5. **Project Settings → API**: copy the **Project URL** and the **anon public** key. Never use the `service_role` key in this app.
+4. (Optional) A sign-in code in the email: Supabase's built-in email sender doesn't allow template edits, so this needs custom SMTP. Without it, sign in with the link: request it from the browser or home-screen app you'll use, and open the link there. The built-in sender only allows a few emails per hour.
+5. Copy the **Project URL** (`https://<project-id>.supabase.co`; the project ID is in the dashboard address bar or under Project Settings → General) and the **publishable** key (`sb_publishable_…`) from Project Settings → API Keys. Older projects call it the **anon public** key. Never use the secret / `service_role` key in this app.
 6. Add the two values in both places:
    - Locally: copy `.env.example` to `.env`, paste them in, and restart `npm run dev`.
    - GitHub: **Settings → Secrets and variables → Actions → New repository secret**: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Then rerun the deploy from the **Actions** tab.

@@ -50,3 +50,11 @@ create policy "Update own private content" on public.private_content
 drop policy if exists "Delete own private content" on public.private_content;
 create policy "Delete own private content" on public.private_content
   for delete to authenticated using ((select auth.uid()) = user_id);
+
+-- Newer Supabase projects don't grant table access automatically. Signed-in
+-- users get access (row-level security above still limits them to their own
+-- rows). Signed-out visitors (anon) get none.
+grant select, insert, update on public.progress to authenticated;
+grant select, insert, update, delete on public.private_content to authenticated;
+revoke all on public.progress from anon;
+revoke all on public.private_content from anon;

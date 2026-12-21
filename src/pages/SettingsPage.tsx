@@ -29,7 +29,7 @@ export default function SettingsPage() {
     const err = await ctx.sendMagicLink(addr.trim());
     setBusy(false);
     setSent(!err);
-    setMsg(err ?? 'Check your email. Tap the link on this device, or type the 6-digit code below.');
+    setMsg(err ?? 'Check your email and tap the sign-in link. Open it in the same browser (on Android, Gmail\'s link works for the home-screen app). Then come back here.');
   }
 
   async function verify(e: FormEvent) {
@@ -104,7 +104,7 @@ export default function SettingsPage() {
             </form>
             {sent && (
               <form onSubmit={verify} className="form">
-                <label htmlFor="code">Or enter the code from the email</label>
+                <label htmlFor="code">If your email shows a sign-in code, you can enter it here instead</label>
                 <input
                   id="code"
                   inputMode="numeric"
