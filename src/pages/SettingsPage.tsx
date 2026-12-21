@@ -3,6 +3,7 @@ import { useProgress } from '../state/ProgressContext';
 import { downloadJson } from '../lib/storage';
 import { isoDate } from '../lib/dates';
 import { Card } from '../components/ui';
+import PrivateUpload from '../components/PrivateUpload';
 
 const STATUS_TEXT = {
   synced: 'Synced: your phone and laptop share the same progress.',
@@ -124,6 +125,7 @@ export default function SettingsPage() {
           </>
         )}
       </Card>
+      {email && <PrivateUpload />}
 
       <Card title="Backup">
         <p className="small muted">A copy of all your progress as a file, in case sync isn't set up yet.</p>

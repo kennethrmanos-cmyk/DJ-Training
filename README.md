@@ -50,6 +50,8 @@ All content lives in `src/content/` as TypeScript data files. You don't need to 
 - **Study plan items:** `src/content/studyPlan.ts`. Priority 1 items are the last to be dropped when time runs short. Set `moduleIds` to tick an item automatically when those modules are complete.
 - **Academy modules:** copy one of `src/content/academy/m1.ts`…`m5.ts`, give it new ids (`dj6`, lessons `dj6-1`…, questions `dj6-q1`…), and add it to `src/content/academy/index.ts`. Lesson pages are lists of blocks: `p`, `list`, `pairs`, `tip`, `warn`, `example`, `confirm`. Mark anything naming the interview firm with `firm: true` so it only shows when signed in.
 - **Resources:** `src/content/resources.ts`.
+- **Tickets:** `src/content/tickets/tickets.ts`. Each decision needs exactly one 10-point answer.
+- **Interview questions:** `src/content/interview/questions.ts` (generic only). Personal answers go in the git-ignored `src/private/` folder and are uploaded from Settings while signed in.
 - **Search Simulator:** documents in `src/content/simulator/docs.ts` (all fictional), challenges and "Fix my search" puzzles in `src/content/simulator/challenges.ts`. Give each challenge a model `solution`; the tests check it finds the answer.
 
 `npm test` checks the content: unique ids, 5 valid quiz questions per module, sources on every lesson, and no firm names in public text.

@@ -23,6 +23,13 @@ import SimulatorPage from './pages/simulator/SimulatorPage';
 import SimSearchPage from './pages/simulator/SimSearchPage';
 import ChallengeRoute from './pages/simulator/ChallengePage';
 import FixPuzzleRoute from './pages/simulator/FixPuzzlePage';
+import TicketDeskPage from './pages/tickets/TicketDeskPage';
+import TicketRoute from './pages/tickets/TicketPage';
+import ShiftPage from './pages/tickets/ShiftPage';
+import InterviewPage from './pages/interview/InterviewPage';
+import QuestionRoute from './pages/interview/QuestionDrill';
+import ExplainerDrill from './pages/interview/ExplainerDrill';
+import DemoScriptPage from './pages/interview/DemoScriptPage';
 
 export default function App() {
   const { pathname } = useLocation();
@@ -77,6 +84,13 @@ export default function App() {
           <Route path="/simulator/search" element={<SimSearchPage />} />
           <Route path="/simulator/challenge/:id" element={<ChallengeRoute />} />
           <Route path="/simulator/fix/:id" element={<FixPuzzleRoute />} />
+          <Route path="/tickets" element={<TicketDeskPage />} />
+          <Route path="/tickets/shift" element={<ShiftPage />} />
+          <Route path="/tickets/t/:id" element={<TicketRoute />} />
+          <Route path="/interview" element={<InterviewPage />} />
+          <Route path="/interview/q/:id" element={<QuestionRoute />} />
+          <Route path="/interview/explainer" element={<ExplainerDrill />} />
+          <Route path="/interview/demo" element={<DemoScriptPage />} />
           {NAV.filter((n) => n.phase > CURRENT_PHASE).map((n) => (
             <Route key={n.path} path={n.path} element={<ComingSoon item={n} />} />
           ))}

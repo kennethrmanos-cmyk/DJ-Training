@@ -80,3 +80,24 @@ describe('simulator content', () => {
     expect(JSON.stringify({ simDocs, simUsers, matters, challenges, fixPuzzles })).not.toMatch(FIRM);
   });
 });
+
+describe('ticket and interview content', () => {
+  it('tickets never name the interview firm', async () => {
+    const { tickets } = await import('./tickets/tickets');
+    expect(JSON.stringify(tickets)).not.toMatch(FIRM);
+  });
+  it('has 25+ public interview questions in all six categories, unique ids', async () => {
+    const { interviewQuestions } = await import('./interview/questions');
+    const { CATEGORY_LABELS } = await import('./interview/types');
+    const pub = interviewQuestions.filter((q) => !q.firmOnly);
+    expect(pub.length).toBeGreaterThanOrEqual(25);
+    expect(new Set(interviewQuestions.map((q) => q.id)).size).toBe(interviewQuestions.length);
+    for (const c of Object.keys(CATEGORY_LABELS)) expect(pub.some((q) => q.category === c), c).toBe(true);
+    for (const q of pub) expect(JSON.stringify(q), q.id).not.toMatch(FIRM);
+    expect(pub.filter((q) => q.deepjudge).length).toBeGreaterThanOrEqual(5);
+  });
+  it('drills never name the interview firm', async () => {
+    const { explainer, demoScript } = await import('./interview/drills');
+    expect(JSON.stringify({ explainer, demoScript })).not.toMatch(FIRM);
+  });
+});

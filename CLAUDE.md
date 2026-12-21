@@ -44,6 +44,15 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - Results are stored in `quizzes` as `sim-<id>` and `fix-<id>` (area deepjudge); passing all challenges earns `badge-search-pro`.
 - Always label the simulator a practice mock-up; never name the interview firm in simulator content.
 
+## Ticket Desk
+- Tickets: `src/content/tickets/tickets.ts` (type in `types.ts`). Each decision (`triage`, `first`, `resolve`) is a list of `[text, points, feedback]` with exactly one 10-point best answer; tests enforce it and the 70% DeepJudge share.
+- Logic: `src/lib/tickets.ts` (scoring, shift clock, queue, response targets P1 15 min / P2 1 h / else 24 h, report card). A shift in progress is saved as JSON in `notes['ticket-shift']`, so it syncs. Ticket scores go in `tickets`.
+
+## Interview Prep
+- Public, generic questions: `src/content/interview/questions.ts` (`firmOnly` for firm-specific ones); drills (60-second explainer, 5-minute demo) in `drills.ts`.
+- Personal answer outlines: `src/private/*.ts` export `privateItems` (keys `star:<questionId>`). Upload from Settings → Private interview content while signed in (runs on the laptop dev server, since `src/private/` isn't in the deployed build). `src/state/PrivateContent.tsx` loads them from Supabase after sign-in and clears the device cache on sign-out.
+- Ratings go in `interview`; typed answers in `notes['answer-<id>']`.
+
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).
 - Activities launched from a daily session get `?step=<id>`; call `markStepDone` when finished. Use `setResume` and `clearResume` for "Continue where you left off".
@@ -55,6 +64,6 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 1. ✅ Foundation: dashboard, XP/ranks, pacing picker, study plan, starter flashcards, quiz, glossary, sync, Pages deploy, tests.
 2. ✅ DeepJudge Academy 1–5 (lessons, quizzes, explain-back, recaps) and the Resources page.
 3. ✅ Search Simulator and Academy 6–10.
-4. Ticket Desk (30+ tickets, at least 70% DeepJudge, 24-hour response standard), plus Interview Prep question bank, 60-second explainer and demo script.
+4. ✅ Ticket Desk (30+ tickets, at least 70% DeepJudge, 24-hour response standard), plus Interview Prep question bank, 60-second explainer and demo script.
 5. Levels 1, 3 and 4, 150+ flashcards, glossary, then role plays, pitch builder, 30-60-90, questions to ask, final exam and mock interview day.
 6. Polish, accessibility, fact-check, README on adding content.

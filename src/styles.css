@@ -378,3 +378,23 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; backgro
 .choice { display: block; width: 100%; text-align: left; }
 .sim-list, .sim-facet ul, .sim-dups { list-style: none; padding-left: 0; }
 .tag-done { background: var(--good-soft); color: var(--good); }
+
+/* ---------- Phase 4: Ticket Desk and Interview Prep ---------- */
+.ticket-card { border-left: 4px solid var(--navy); }
+.ticket-body { font-size: 1.02rem; background: var(--bg); border-radius: 10px; padding: 0.6rem 0.8rem; margin: 0.5rem 0; }
+.ticket-steps { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0; font-size: 0.8rem; }
+.ticket-steps li { border: 1px solid var(--border); border-radius: 999px; padding: 0.1rem 0.6rem; color: var(--muted); background: var(--surface); }
+.ticket-steps li.on { border-color: var(--navy); color: var(--navy); font-weight: 700; }
+.ticket-steps li.done { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.ticket-queue { list-style: none; padding-left: 0; }
+.ticket-row { display: flex; flex-direction: column; gap: 0.2rem; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.75rem; min-height: var(--tap); color: var(--text); }
+.ticket-row:hover { border-color: var(--navy-2); background: var(--navy-soft); }
+.tag-p1 { background: var(--bad-soft); color: var(--bad); }
+.tag-p2 { background: var(--warn-soft); color: var(--warn); }
+.check-row { display: flex; gap: 0.5rem; align-items: flex-start; min-height: 36px; }
+.check-row input { width: 22px; height: 22px; flex: none; margin-top: 0.1rem; }
+.timer { font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+.timer.over { color: var(--bad); }
+.rating { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.rating button { min-width: var(--tap); min-height: var(--tap); border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; color: var(--navy); }
+.rating button.on { background: var(--navy); color: #fff; border-color: var(--navy); }

@@ -15,6 +15,8 @@ interface Ctx {
   status: SyncStatus;
   storageOk: boolean;
   email: string | null;
+  /** Signed-in user's id (for private content), or null. */
+  userId: string | null;
   syncConfigured: boolean;
   sendMagicLink: (email: string) => Promise<string | null>;
   verifyCode: (email: string, code: string) => Promise<string | null>;
@@ -184,6 +186,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       status: session ? status : 'local',
       storageOk,
       email: session?.user.email ?? null,
+      userId: session?.user.id ?? null,
       syncConfigured,
       sendMagicLink,
       verifyCode,
