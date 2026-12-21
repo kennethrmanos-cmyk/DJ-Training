@@ -31,6 +31,13 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - Signed out, the UI is generic "DeepJudge Training": no interview banner, no "Firm" title, "confirm with the firm" tags. Anything naming Firm as the interview firm renders only when signed in (`useSignedIn()`). Flashcards: keep `definition` firm-neutral; put Firm-specific detail in `firmNote`, and set `firmOnly: true` for cards entirely about Firm. Use `useVisibleCards()` rather than importing `flashcards` directly in pages.
 - This hides things on screen only. The public repo and JS bundle still contain the strings (the repo was renamed to DJ-Training so the URL doesn't name the firm).
 
+## Academy content
+- Modules live in `src/content/academy/mN.ts` (type `Module` in `src/content/types.ts`), listed in `src/content/academy/index.ts`. Each has lessons (paged; blocks `p`, `list`, `pairs`, `tip`, `warn`, `example`, `confirm`), a 5-question quiz, an explain-back with a model answer, and a recap unlocked at 80%.
+- Lesson ids `djN-M`, question ids `djN-qM` (review ids become `q:djN-qM`). Lesson text supports `**bold**` and backticks.
+- Cite sources from `src/content/academy/sources.ts` on every lesson.
+- **DeepJudge's public user guide (deepjudge.ai/test-guide-pages/*) went offline in Dec 2026.** Guide facts come from the brief's summary plus search-engine snippets; newer facts come from deepjudge.ai/product, /security, /learn, news pages and Thomson Reuters help pages. CoCounsel has two documented flows (older Attach dropdown, newer "Refine in DeepJudge", up to 200 docs); teach both and mark "confirm".
+- `src/content/content.test.ts` fails if any public text names the firm outside `firm`-marked pages, blocks or sources. Keep it passing.
+
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).
 - Activities launched from a daily session get `?step=<id>`; call `markStepDone` when finished. Use `setResume` and `clearResume` for "Continue where you left off".
@@ -40,7 +47,7 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 
 ## Build phases
 1. ✅ Foundation: dashboard, XP/ranks, pacing picker, study plan, starter flashcards, quiz, glossary, sync, Pages deploy, tests.
-2. DeepJudge Academy 1–5 (from the public DeepJudge guide pages, cited) and the Resources page.
+2. ✅ DeepJudge Academy 1–5 (lessons, quizzes, explain-back, recaps) and the Resources page.
 3. Search Simulator and Academy 6–10.
 4. Ticket Desk (30+ tickets, at least 70% DeepJudge, 24-hour response standard), plus Interview Prep question bank, 60-second explainer and demo script.
 5. Levels 1, 3 and 4, 150+ flashcards, glossary, then role plays, pitch builder, 30-60-90, questions to ask, final exam and mock interview day.

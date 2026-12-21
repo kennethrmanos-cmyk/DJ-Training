@@ -4,7 +4,8 @@ import { useProgress } from '../state/ProgressContext';
 import { buildPlan } from '../lib/planner';
 import { isoDate, prettyDate } from '../lib/dates';
 import { getEntry, liveEntries, setEntry, setSingle } from '../lib/progress';
-import { CURRENT_PHASE, planItems } from '../content';
+import { academyModules, CURRENT_PHASE, planItems } from '../content';
+import { planDoneIds } from '../lib/academy';
 import type { DayStatus } from '../lib/types';
 import { Card, DeviceTag, PhaseNote } from '../components/ui';
 
@@ -21,10 +22,7 @@ const MINUTE_OPTIONS = [20, 30, 45, 60, 90];
 export default function PlanPage() {
   const { progress, update } = useProgress();
   const today = isoDate();
-  const done = useMemo(
-    () => new Set(liveEntries(progress, 'planItems').filter(([, d]) => d).map(([id]) => id)),
-    [progress],
-  );
+  const done = useMemo(() => planDoneIds(progress, planItems, academyModules), [progress]);
   const plan = useMemo(
     () =>
       buildPlan({

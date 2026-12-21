@@ -13,6 +13,12 @@ import GlossaryPage from './pages/GlossaryPage';
 import SettingsPage from './pages/SettingsPage';
 import MorePage from './pages/MorePage';
 import ComingSoon from './pages/ComingSoon';
+import AcademyPage from './pages/academy/AcademyPage';
+import ModulePage from './pages/academy/ModulePage';
+import LessonPage from './pages/academy/LessonPage';
+import ModuleQuizPage from './pages/academy/ModuleQuizPage';
+import ExplainBackPage from './pages/academy/ExplainBackPage';
+import ResourcesPage from './pages/ResourcesPage';
 
 export default function App() {
   const { pathname } = useLocation();
@@ -57,6 +63,12 @@ export default function App() {
           <Route path="/glossary" element={<GlossaryPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/more" element={<MorePage />} />
+          <Route path="/academy" element={<AcademyPage />} />
+          <Route path="/academy/:moduleId" element={<ModulePage />} />
+          <Route path="/academy/:moduleId/quiz" element={<ModuleQuizPage />} />
+          <Route path="/academy/:moduleId/explain" element={<ExplainBackPage />} />
+          <Route path="/academy/:moduleId/:lessonId" element={<LessonPage />} />
+          <Route path="/resources" element={<ResourcesPage />} />
           {NAV.filter((n) => n.phase > CURRENT_PHASE).map((n) => (
             <Route key={n.path} path={n.path} element={<ComingSoon item={n} />} />
           ))}
@@ -72,7 +84,7 @@ export default function App() {
               <span className="tab-icon" aria-hidden>
                 {n.icon}
               </span>
-              <span>{n.label === 'Study plan' ? 'Plan' : n.label === 'Quick quiz' ? 'Quiz' : n.label === 'Flashcards' ? 'Cards' : n.label}</span>
+              <span>{n.short ?? n.label}</span>
             </NavLink>
           );
         })}

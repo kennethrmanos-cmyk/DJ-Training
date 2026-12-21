@@ -41,6 +41,8 @@ export interface PlanItem {
   phase: number;
   /** Pin to a date (the mock interview days). */
   fixedDate?: string;
+  /** Ticked automatically when these modules are complete (all lessons read and the quiz passed). */
+  moduleIds?: string[];
 }
 
 /** A learning track (a Level or the DeepJudge Academy). Lessons arrive in later phases. */
@@ -50,4 +52,81 @@ export interface Track {
   area: Area;
   phase: number;
   lessonIds: string[];
+}
+
+// ---------- Lessons (DeepJudge Academy and the Levels) ----------
+
+export interface Source {
+  title: string;
+  url?: string;
+  note?: string;
+  /** Names Firm: listed only when signed in. */
+  firm?: boolean;
+}
+
+/**
+ * One piece of a lesson page. Text supports **bold** and `code`.
+ * Set `firm: true` on anything that names Firm: it shows only when signed in.
+ */
+export type Block = (
+  | { type: 'p'; text: string }
+  | { type: 'list'; items: string[]; ordered?: boolean }
+  | { type: 'tip' | 'warn' | 'example' | 'confirm'; text: string; title?: string }
+  | { type: 'pairs'; rows: { label: string; text: string }[] }
+) & { firm?: boolean };
+
+export interface LessonPage {
+  heading: string;
+  blocks: Block[];
+  /** The whole page is about Firm: skipped when signed out. */
+  firm?: boolean;
+}
+
+export interface Lesson {
+  /** Unique across all modules, e.g. "dj1-1". */
+  id: string;
+  title: string;
+  minutes: number;
+  pages: LessonPage[];
+  sources: Source[];
+}
+
+export interface QuizQuestion {
+  /** Unique across all modules, e.g. "dj1-q1". */
+  id: string;
+  prompt: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+}
+
+export interface Module {
+  /** e.g. "dj1". */
+  id: string;
+  track: string;
+  number: number;
+  title: string;
+  summary: string;
+  lessons: Lesson[];
+  /** Five questions; 80% passes and earns the module badge. */
+  quiz: QuizQuestion[];
+  explainBack: { prompt: string; modelAnswer: string[] };
+  /** Key takeaways, unlocked after passing the quiz. */
+  recap: string[];
+}
+
+export interface Resource {
+  id: string;
+  title: string;
+  url: string;
+  kind: 'guide' | 'video' | 'webinar' | 'article' | 'podcast' | 'help';
+  minutes?: number;
+  why: string;
+  /** Names Firm: shown only when signed in. */
+  firmOnly?: boolean;
+}
+
+export interface ResourceGroup {
+  title: string;
+  items: Resource[];
 }

@@ -47,6 +47,10 @@ How sync works: everything saves to the device first, so it works offline. When 
 All content lives in `src/content/` as TypeScript data files. You don't need to touch the components.
 
 - **Flashcards:** add an object to the right file in `src/content/flashcards/`. The id must start with the deck prefix (`dj-`, `legal-`, `tech-`, `support-`) and be unique. `npm test` checks this.
-- **Study plan items:** `src/content/studyPlan.ts`. Priority 1 items are the last to be dropped when time runs short.
+- **Study plan items:** `src/content/studyPlan.ts`. Priority 1 items are the last to be dropped when time runs short. Set `moduleIds` to tick an item automatically when those modules are complete.
+- **Academy modules:** copy one of `src/content/academy/m1.ts`…`m5.ts`, give it new ids (`dj6`, lessons `dj6-1`…, questions `dj6-q1`…), and add it to `src/content/academy/index.ts`. Lesson pages are lists of blocks: `p`, `list`, `pairs`, `tip`, `warn`, `example`, `confirm`. Mark anything naming the interview firm with `firm: true` so it only shows when signed in.
+- **Resources:** `src/content/resources.ts`.
+
+`npm test` checks the content: unique ids, 5 valid quiz questions per module, sources on every lesson, and no firm names in public text.
 
 Later phases add lessons, tickets, interview questions and simulator documents in the same way, and this section will grow to cover them.

@@ -9,12 +9,13 @@ import { BUDGETS, buildSession } from '../lib/session';
 import { buildPlan } from '../lib/planner';
 import { liveEntries, setSingle } from '../lib/progress';
 import { withStep } from '../lib/activity';
-import { CURRENT_PHASE, planItems, tracks } from '../content';
+import { academyModules, CURRENT_PHASE, planItems, tracks } from '../content';
+import { planDoneIds } from '../lib/academy';
 import type { Area, TimeBudget } from '../lib/types';
 import { Card, DeviceTag, PhaseNote, ProgressBar } from '../components/ui';
 
 const PRACTICE_FOR: Record<Area, { route: string; label: string }> = {
-  deepjudge: { route: '/cards/study?deck=deepjudge&n=15', label: 'Study DeepJudge flashcards' },
+  deepjudge: { route: '/academy', label: 'Continue the DeepJudge Academy' },
   support: { route: '/cards/study?deck=support&n=10', label: 'Study IT support & ticketing flashcards' },
   tech: { route: '/cards/study?deck=tech&n=10', label: 'Study law firm tech flashcards' },
   legal: { route: '/cards/study?deck=legal&n=10', label: 'Study legal & insurance flashcards' },
@@ -41,7 +42,7 @@ export default function Dashboard() {
   const resume = progress.resume.v;
 
   const plan = useMemo(() => {
-    const done = new Set(liveEntries(progress, 'planItems').filter(([, d]) => d).map(([id]) => id));
+    const done = planDoneIds(progress, planItems, academyModules);
     const statuses = Object.fromEntries(liveEntries(progress, 'plan'));
     return buildPlan({ today, items: planItems, done, statuses, dailyMinutes: progress.settings.v.dailyMinutes });
   }, [progress, today]);
@@ -131,8 +132,8 @@ export default function Dashboard() {
             {session.steps.every((s) => s.done) && <p className="good">Session complete. Nice work. Anything more today is a bonus.</p>}
             {CURRENT_PHASE < 4 && (
               <p className="muted small">
-                Lessons, tickets and interview drills join these sessions as they're built. Until then, sessions use flashcards
-                and quizzes. At least half of every session is DeepJudge.
+                Tickets and interview drills join these sessions in Phase 4; until then those slots use flashcards and quizzes. At
+                least half of every session is DeepJudge.
               </p>
             )}
           </>
@@ -160,7 +161,9 @@ export default function Dashboard() {
         <div className="rank-row">
           <div>
             <div className="rank-name">{rank.name}</div>
-            <div className="muted">{xp.toLocaleString()} XP</div>
+            <div className="muted">
+              {xp.toLocaleString()} XP · {liveEntries(progress, 'badges').filter(([, b]) => b).length} badges
+            </div>
           </div>
           {rank.next && (
             <div className="muted small right">

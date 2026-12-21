@@ -268,3 +268,37 @@ button { font: inherit; cursor: pointer; }
 }
 .hero-link { color: #fff; font-weight: 700; }
 .fc-firm { border-left-color: var(--navy); }
+
+/* ---------- Academy & lessons (Phase 2) ---------- */
+.back { font-size: 0.9rem; text-decoration: none; align-self: flex-start; padding: 0.4rem 0; }
+.module-card { display: block; color: var(--text); text-decoration: none; }
+a.module-card:hover { border-color: var(--navy-2); }
+.module-card.upcoming { opacity: 0.6; }
+.module-num { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+.tag-badge { background: #fff3c4; color: #7a5600; }
+.lesson-links { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.lesson-links .is-done { background: var(--good-soft); }
+.lesson-links .is-done .check { background: var(--good); border-color: var(--good); }
+.lesson-links .check { color: var(--muted); font-size: 0.8rem; }
+.lesson-links .is-done .check { color: #fff; }
+.lesson-body p { margin: 0 0 0.85rem; }
+.lesson-list { margin: 0 0 0.85rem; padding-left: 1.25rem; }
+.lesson-list li { margin: 0.35rem 0; }
+.lesson-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; background: var(--navy-soft); padding: 0.05rem 0.35rem; border-radius: 5px; overflow-wrap: anywhere; }
+.callout { border-radius: 10px; padding: 0.75rem 0.9rem; margin: 0 0 0.85rem; border-left: 4px solid var(--accent); background: var(--accent-soft); display: flex; flex-direction: column; gap: 0.3rem; align-items: flex-start; }
+.callout-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); }
+.callout-warn { border-left-color: var(--bad); background: var(--bad-soft); }
+.callout-example { border-left-color: var(--navy-2); background: var(--navy-soft); }
+.callout-confirm { border-left-color: #d9a400; background: var(--warn-soft); }
+.pairs { margin: 0 0 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.pair { border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.8rem; }
+.pair dt { font-weight: 700; color: var(--navy); }
+.pair dd { margin: 0.2rem 0 0; }
+.sources { padding: 0 0.25rem; }
+.sources a { overflow-wrap: anywhere; }
+.textarea { width: 100%; font: inherit; padding: 0.7rem; border: 1px solid var(--border); border-radius: 10px; resize: vertical; }
+.resource-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.resource-list li { display: flex; gap: 0.7rem; align-items: flex-start; }
+.resource-list input { width: 22px; height: 22px; margin-top: 0.15rem; flex: none; accent-color: var(--accent); }
+.resource-list .is-done a { color: var(--muted); }

@@ -57,16 +57,28 @@ export function buildFlashQuiz(opts: {
   dueReviewIds: string[];
   n: number;
   rand?: () => number;
+  /** Lesson-quiz questions ("q:<id>") that can come back for review. */
+  bank?: Record<string, McQuestion>;
 }): McQuestion[] {
   const rand = opts.rand ?? Math.random;
   const byId = new Map(opts.allCards.map((c) => [questionId(c.id), c]));
-  const due = opts.dueReviewIds.map((id) => byId.get(id)).filter((c): c is Flashcard => !!c);
   // Up to 3 review questions ride along on top of the n you asked for.
-  const total = opts.n + Math.min(3, due.length);
-  const chosen: Flashcard[] = due.slice(0, total);
-  for (const c of shuffle(opts.deckCards, rand)) {
-    if (chosen.length >= total) break;
-    if (!chosen.includes(c)) chosen.push(c);
+  const review: McQuestion[] = [];
+  const reviewCards: Flashcard[] = [];
+  for (const id of opts.dueReviewIds) {
+    if (review.length >= 3) break;
+    const banked = opts.bank?.[id];
+    const card = byId.get(id);
+    if (banked) review.push(banked);
+    else if (card) {
+      reviewCards.push(card);
+      review.push(cardToQuestion(card, opts.allCards, rand));
+    }
   }
-  return chosen.map((c) => cardToQuestion(c, opts.allCards, rand));
+  const fresh: McQuestion[] = [];
+  for (const c of shuffle(opts.deckCards, rand)) {
+    if (fresh.length >= opts.n) break;
+    if (!reviewCards.includes(c)) fresh.push(cardToQuestion(c, opts.allCards, rand));
+  }
+  return [...review, ...fresh];
 }

@@ -1,12 +1,14 @@
 import type { Progress } from '../lib/types';
 import type { SessionSources } from '../lib/session';
+import { academyModules } from '../content';
+import { nextLessonRefs } from '../lib/academy';
 
 // Tells the session builder which lessons, tickets and drills exist and which
-// are next. Phase 1 has none yet, so sessions use flashcards and quizzes.
-// Later phases fill these in from src/content/.
-export function sessionSources(_p: Progress): SessionSources {
+// are next. Tickets and interview drills arrive in Phase 4; until then sessions
+// fall back to flashcards and quizzes for those slots.
+export function sessionSources(p: Progress): SessionSources {
   return {
-    nextLessons: () => [],
+    nextLessons: (count) => nextLessonRefs(p, academyModules, count),
     nextTicket: () => null,
     shift: () => null,
     nextInterviewDrill: () => null,
