@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepJudge Training</title>
+    <script>
+      // GitHub Pages shows this for any wrong address inside the app's folder
+      // (an old bookmark, a path without the #). Send it to the app, keeping the #/route.
+      (function () {
+        var seg = location.pathname.split('/')[1] || '';
+        var base = seg ? '/' + seg + '/' : '/';
+        location.replace(base + (location.hash || '#/'));
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="./">Open DeepJudge Training</a></p>
+  </body>
+</html>
