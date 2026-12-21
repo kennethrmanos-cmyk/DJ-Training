@@ -1,10 +1,34 @@
-// Interview: Tuesday, interview day, 2026, 3:00 PM Eastern (EST = UTC-5).
-export const INTERVIEW_AT = Date.parse('2030-01-15T15:00:00-05:00');
-export const PLAN_END = '2030-01-14'; // last study day (the day before the interview)
-// The last three days before the interview are focus days: role plays, technical
-// rapid-fire and the tech-admin answer (focus day 1), then the mock interview (the last two days).
-// Their pinned items come first; only a little catch-up time is added.
-export const MOCK_DAYS = ['2030-01-12', '2030-01-13', '2030-01-14'];
+// The interview date is private: it comes from the uploaded profile or from
+// Settings (targetDate). With neither, the study plan covers the next two weeks.
+
+/** Days before the interview that are "focus days" (role plays, rapid-fire, mock interview). */
+export const FOCUS_DAYS = 3;
+export const DEFAULT_PLAN_DAYS = 14;
+
+/** Interview moment in ms from a private ISO date-time, or a YYYY-MM-DD target date (9 AM local). */
+export function targetFrom(interviewAt?: string, targetDate?: string): number | null {
+  const t = interviewAt ? Date.parse(interviewAt) : NaN;
+  if (!Number.isNaN(t)) return t;
+  if (targetDate && /^\d{4}-\d{2}-\d{2}$/.test(targetDate)) {
+    const [y, m, d] = targetDate.split('-').map(Number);
+    return new Date(y, m - 1, d, 9).getTime();
+  }
+  return null;
+}
+
+export interface PlanWindow {
+  /** Last study day: the day before the interview. */
+  end: string;
+  /** The final FOCUS_DAYS study days, earliest first. */
+  focusDays: string[];
+}
+
+export function planWindow(target: number | null, today: string): PlanWindow {
+  const interviewDay = target !== null ? isoDate(new Date(target)) : addDays(today, DEFAULT_PLAN_DAYS);
+  const end = addDays(interviewDay, -1);
+  const focusDays = Array.from({ length: FOCUS_DAYS }, (_, i) => addDays(end, i - FOCUS_DAYS + 1));
+  return { end, focusDays };
+}
 
 /** Local calendar date as YYYY-MM-DD. */
 export function isoDate(d: Date = new Date()): string {
@@ -39,7 +63,7 @@ export interface Countdown {
   past: boolean;
 }
 
-export function countdown(now = Date.now(), target = INTERVIEW_AT): Countdown {
+export function countdown(now: number, target: number): Countdown {
   const ms = target - now;
   if (ms <= 0) return { days: 0, hours: 0, minutes: 0, past: true };
   const mins = Math.floor(ms / 60_000);

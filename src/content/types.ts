@@ -12,12 +12,10 @@ export interface Flashcard {
   definition: string;
   /** Optional example or "why it matters" line shown on the back. */
   example?: string;
-  /** True when the detail depends on Firm's own setup, which we haven't confirmed. */
-  confirmAtFirm?: boolean;
-  /** Firm-specific detail. Shown only when signed in, so the public site doesn't name the interview firm. */
+  /** True when the detail depends on the firm's own setup, which isn't confirmed. */
+  confirmSetup?: boolean;
+  /** Firm-specific note, merged in after sign-in from the private firm pack (never set in public content). */
   firmNote?: string;
-  /** The whole card is about Firm: hidden entirely when signed out. */
-  firmOnly?: boolean;
 }
 
 export interface Deck {
@@ -39,8 +37,8 @@ export interface PlanItem {
   route: string;
   /** Build phase that adds this content, so the plan can say "coming soon". */
   phase: number;
-  /** Pin to a date (the mock interview days). */
-  fixedDate?: string;
+  /** Pinned to one of the final focus days before the interview (1 = earliest of the three). */
+  focusDay?: 1 | 2 | 3;
   /** Ticked automatically when these modules are complete (all lessons read and the quiz passed). */
   moduleIds?: string[];
   /** Ticked automatically when this badge is earned (e.g. the Search Pro badge). */
@@ -62,26 +60,21 @@ export interface Source {
   title: string;
   url?: string;
   note?: string;
-  /** Names Firm: listed only when signed in. */
-  firm?: boolean;
 }
 
 /**
  * One piece of a lesson page. Text supports **bold** and `code`.
- * Set `firm: true` on anything that names Firm: it shows only when signed in.
  */
 export type Block = (
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[]; ordered?: boolean }
   | { type: 'tip' | 'warn' | 'example' | 'confirm'; text: string; title?: string }
   | { type: 'pairs'; rows: { label: string; text: string }[] }
-) & { firm?: boolean };
+);
 
 export interface LessonPage {
   heading: string;
   blocks: Block[];
-  /** The whole page is about Firm: skipped when signed out. */
-  firm?: boolean;
 }
 
 export interface Lesson {
@@ -127,11 +120,41 @@ export interface Resource {
   kind: 'guide' | 'video' | 'webinar' | 'article' | 'podcast' | 'help';
   minutes?: number;
   why: string;
-  /** Names Firm: shown only when signed in. */
-  firmOnly?: boolean;
 }
 
 export interface ResourceGroup {
   title: string;
   items: Resource[];
+}
+
+// ---------- Private, firm-specific content (loaded from Supabase after sign-in) ----------
+// Nothing about a particular firm or interview lives in this public repo. These shapes
+// describe what src/private/*.ts uploads; the app merges it in when you're signed in.
+
+/** Who and when: the interview this copy of the app is preparing for. */
+export interface PrivateProfile {
+  /** Short firm name, e.g. for "Typical setup: confirm at …". */
+  firmShort: string;
+  firmName: string;
+  /** e.g. "Second-round interview". */
+  interviewLabel?: string;
+  /** ISO date-time with offset, e.g. 2030-01-15T15:00:00-05:00. */
+  interviewAt: string;
+  location?: string;
+}
+
+/** Firm-specific additions merged into the public content after sign-in. */
+export interface FirmPack {
+  /** Extra lesson pages, inserted at page index `at`. */
+  lessonPages?: Record<string, { at: number; page: LessonPage }[]>;
+  /** Extra sources listed under a lesson. */
+  sources?: Record<string, Source[]>;
+  /** Firm-specific note on a flashcard, keyed by card id. */
+  cardNotes?: Record<string, string>;
+  /** Firm-only flashcards. */
+  cards?: Flashcard[];
+  /** Firm-only resources; `group` is the resource group title to add them to. */
+  resources?: (Resource & { group?: string })[];
+  /** Firm-specific interview questions (same shape as the public ones). */
+  questions?: import('./interview/types').InterviewQuestion[];
 }

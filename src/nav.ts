@@ -12,7 +12,7 @@ export interface NavItem {
 
 export const NAV: NavItem[] = [
   { path: '/', label: 'Home', icon: '🏠', phase: 1, description: 'Countdown, XP, and today\'s session' },
-  { path: '/plan', label: 'Study plan', short: 'Plan', icon: '🗓️', phase: 1, description: 'Day-by-day plan to the last study day that rebalances itself' },
+  { path: '/plan', label: 'Study plan', short: 'Plan', icon: '🗓️', phase: 1, description: 'Day-by-day plan to your interview that rebalances itself' },
   { path: '/academy', label: 'DeepJudge Academy', short: 'Academy', icon: '🎓', phase: 2, description: 'Ten modules, beginner to admin and trainer' },
   { path: '/simulator', label: 'Search Simulator', icon: '🔎', phase: 3, description: 'A practice mock-up of DeepJudge-style search' },
   { path: '/tickets', label: 'Ticket Desk', icon: '🎧', phase: 4, description: 'Clock in and work a simulated support shift' },

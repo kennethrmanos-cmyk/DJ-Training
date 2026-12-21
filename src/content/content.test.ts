@@ -2,12 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allModules as academyModules, flashcards, planItems, resourceGroups } from '.';
 import type { Block } from './types';
 
-const FIRM = /\b(Firm|Firm|Partner|HQ)\b/;
-// Personal details (interviewers, current employer, home town) belong in src/private/ only.
-// The word list itself is private (src/private/terms.ts), so this check runs on the laptop
-// before each commit; in the public CI build it matches nothing.
-const privateTerms = Object.values(import.meta.glob<{ personalTerms?: string[] }>('../private/terms.ts', { eager: true })).flatMap((m) => m.personalTerms ?? []);
-const PERSONAL = privateTerms.length ? new RegExp(`\\b(${privateTerms.join('|')})\\b`) : /(?!)/;
+import { FIRM, PERSONAL } from '../privacyTerms';
 
 function blockText(b: Block): string {
   switch (b.type) {
@@ -48,33 +43,32 @@ describe('academy content', () => {
         expect(l.minutes, l.id).toBeGreaterThanOrEqual(3);
         expect(l.minutes, l.id).toBeLessThanOrEqual(10);
         expect(l.sources.length, l.id).toBeGreaterThan(0);
-        expect(l.pages.filter((p) => !p.firm).length, l.id).toBeGreaterThan(0);
+        expect(l.pages.length, l.id).toBeGreaterThan(0);
       }
     }
   });
 });
 
 describe('privacy: nothing public names the interview firm', () => {
-  it('lessons: only firm-marked pages, blocks and sources mention the firm', () => {
+  it('lessons never mention the firm (firm pages live in private content)', () => {
     for (const m of academyModules) {
       expect(`${m.title} ${m.summary} ${m.recap.join(' ')} ${m.explainBack.prompt} ${m.explainBack.modelAnswer.join(' ')}`).not.toMatch(FIRM);
       for (const q of m.quiz) expect(`${q.prompt} ${q.options.join(' ')} ${q.explanation}`, q.id).not.toMatch(FIRM);
       for (const l of m.lessons) {
         expect(l.title).not.toMatch(FIRM);
-        for (const s of l.sources) if (!s.firm) expect(`${s.title} ${s.note ?? ''}`, l.id).not.toMatch(FIRM);
+        for (const s of l.sources) expect(`${s.title} ${s.note ?? ''}`, l.id).not.toMatch(FIRM);
         for (const page of l.pages) {
-          if (page.firm) continue;
           expect(page.heading, l.id).not.toMatch(FIRM);
-          for (const b of page.blocks) if (!b.firm) expect(blockText(b), `${l.id}: ${page.heading}`).not.toMatch(FIRM);
+          for (const b of page.blocks) expect(blockText(b), `${l.id}: ${page.heading}`).not.toMatch(FIRM);
         }
       }
     }
   });
 
-  it('flashcards, plan items and resources keep firm details in sign-in-only fields', () => {
-    for (const c of flashcards) if (!c.firmOnly) expect(`${c.term} ${c.definition} ${c.example ?? ''}`, c.id).not.toMatch(FIRM);
+  it('flashcards, plan items and resources never mention the firm', () => {
+    for (const c of flashcards) expect(`${c.term} ${c.definition} ${c.example ?? ''}`, c.id).not.toMatch(FIRM);
     for (const i of planItems) expect(i.title, i.id).not.toMatch(FIRM);
-    for (const g of resourceGroups) for (const r of g.items) if (!r.firmOnly) expect(`${r.title} ${r.why}`, r.id).not.toMatch(FIRM);
+    for (const g of resourceGroups) for (const r of g.items) expect(`${r.title} ${r.why}`, r.id).not.toMatch(FIRM);
   });
 });
 
@@ -94,7 +88,8 @@ describe('ticket and interview content', () => {
   it('has 25+ public interview questions in all six categories, unique ids', async () => {
     const { interviewQuestions } = await import('./interview/questions');
     const { CATEGORY_LABELS } = await import('./interview/types');
-    const pub = interviewQuestions.filter((q) => !q.firmOnly);
+    const pub = interviewQuestions;
+    expect(JSON.stringify(pub)).not.toMatch(FIRM);
     expect(pub.length).toBeGreaterThanOrEqual(25);
     expect(new Set(interviewQuestions.map((q) => q.id)).size).toBe(interviewQuestions.length);
     for (const c of Object.keys(CATEGORY_LABELS)) expect(pub.some((q) => q.category === c), c).toBe(true);
@@ -170,12 +165,12 @@ describe('phase 5 content', () => {
   });
 
   it('the last three study days focus on role plays, rapid-fire and the tech-admin answer', () => {
-    for (const d of ['2030-01-12', '2030-01-13', '2030-01-14']) {
-      const day = planItems.filter((i) => i.fixedDate === d);
-      expect(day.length, d).toBeGreaterThan(0);
-      expect(day.every((i) => i.area === 'interview'), d).toBe(true);
+    for (const d of [1, 2, 3]) {
+      const day = planItems.filter((i) => i.focusDay === d);
+      expect(day.length, `focus day ${d}`).toBeGreaterThan(0);
+      expect(day.every((i) => i.area === 'interview'), `focus day ${d}`).toBe(true);
     }
-    const final = planItems.filter((i) => i.fixedDate).map((i) => i.route).join(' ');
+    const final = planItems.filter((i) => i.focusDay).map((i) => i.route).join(' ');
     expect(final).toContain('/interview/roleplays');
     expect(final).toContain('/interview/rapid');
     expect(final).toContain('iq-tech-admin-gap');

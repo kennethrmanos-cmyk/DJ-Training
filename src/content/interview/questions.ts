@@ -29,19 +29,6 @@ export const interviewQuestions: InterviewQuestion[] = [
     ],
   },
   {
-    id: 'iq-why-firm',
-    category: 'about',
-    question: 'Why do you want to work at Firm?',
-    why: 'They want to see you researched the firm and its AI direction.',
-    tip: 'Use the case study: firmwide CoCounsel + DeepJudge, the “shared-knowledge philosophy”, Am Law 200 growth, insurance defense focus.',
-    outline: [
-      'The firm is investing seriously in AI (CoCounsel Legal with DeepJudge integrated) and already rolled it out.',
-      'The shared-knowledge philosophy: knowledge shared across offices. That depends on people actually using DeepJudge well.',
-      'Your insurance claims background fits the firm’s clients and work.',
-    ],
-    firmOnly: true,
-  },
-  {
     id: 'iq-tech-admin-gap',
     category: 'about',
     question: 'You haven’t done much formal tech admin work. Why should we be confident you can do this?',

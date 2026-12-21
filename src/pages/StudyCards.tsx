@@ -1,13 +1,14 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useProgress } from '../state/ProgressContext';
-import { cardsById, decks } from '../content';
-import { useSignedIn, useVisibleCards } from '../state/useCards';
+import { decks } from '../content';
+import { useVisibleCards } from '../state/useCards';
+import { useProfile } from '../state/useFirm';
 import { getEntry, setEntry } from '../lib/progress';
 import { pickCards, reviewCard } from '../lib/srs';
 import { clearResume, markStepDone, setResume } from '../lib/activity';
 import type { CardState } from '../lib/types';
-import { ConfirmFirm, ProgressBar } from '../components/ui';
+import { ConfirmSetup, ProgressBar } from '../components/ui';
 
 export default function StudyCards() {
   const [params] = useSearchParams();
@@ -16,7 +17,8 @@ export default function StudyCards() {
   const step = params.get('step');
   const { progress, update } = useProgress();
   const flashcards = useVisibleCards();
-  const signedIn = useSignedIn();
+  const firm = useProfile()?.firmShort;
+  const byId = Object.fromEntries(flashcards.map((c) => [c.id, c]));
   const route = `/cards/study?${params.toString()}`;
   const deckTitle = deck === 'all' ? 'All decks' : decks.find((d) => d.id === deck)?.title ?? 'Flashcards';
 
@@ -82,7 +84,7 @@ export default function StudyCards() {
     );
   }
 
-  const card = cardsById[queue[pos]];
+  const card = byId[queue[pos]];
   return (
     <div className="stack">
       <div className="track-head">
@@ -108,8 +110,8 @@ export default function StudyCards() {
             <span className="fc-term-sm">{card.term}</span>
             <span>{card.definition}</span>
             {card.example && <span className="fc-example">{card.example}</span>}
-            {signedIn && card.firmNote && <span className="fc-example fc-firm">At Firm: {card.firmNote}</span>}
-            {card.confirmAtFirm && <ConfirmFirm />}
+            {card.firmNote && <span className="fc-example fc-firm">{firm ? `At ${firm}` : 'At the firm'}: {card.firmNote}</span>}
+            {card.confirmSetup && <ConfirmSetup />}
           </span>
         )}
       </button>

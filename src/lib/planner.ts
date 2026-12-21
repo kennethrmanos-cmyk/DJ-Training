@@ -1,8 +1,8 @@
 import type { PlanItem } from '../content/types';
 import type { DayStatus } from './types';
-import { dateRange, MOCK_DAYS, PLAN_END } from './dates';
+import { dateRange } from './dates';
 
-// Builds the day-by-day study plan from today to the last study day and rebalances it
+// Builds the day-by-day study plan from today to the day before the interview and rebalances it
 // whenever a day is skipped or cut short. Rules:
 //  1. Only count days you can actually study (not "No time" or "Traveling").
 //  2. If the remaining work doesn't fit, drop the lowest-priority items first
@@ -41,6 +41,10 @@ export interface PlanInput {
   statuses: Record<string, DayStatus>;
   dailyMinutes: number;
   start?: string; // first date to show (defaults to today)
+  /** Last study day (the day before the interview). */
+  end: string;
+  /** The final focus days, earliest first; focusDay items are pinned to them. */
+  focusDays: string[];
 }
 
 export function capacityFor(status: DayStatus, dailyMinutes: number, isMockDay: boolean): number {
@@ -50,12 +54,12 @@ export function capacityFor(status: DayStatus, dailyMinutes: number, isMockDay: 
 }
 
 export function buildPlan(input: PlanInput): Plan {
-  const { today, items, done, statuses, dailyMinutes } = input;
+  const { today, items, done, statuses, dailyMinutes, end, focusDays } = input;
   const start = input.start && input.start < today ? input.start : today;
-  const dates = start <= PLAN_END ? dateRange(start, PLAN_END) : [];
+  const dates = start <= end ? dateRange(start, end) : [];
 
   const days: PlanDay[] = dates.map((date) => {
-    const isMockDay = MOCK_DAYS.includes(date);
+    const isMockDay = focusDays.includes(date);
     const status = statuses[date] ?? 'open';
     const isPast = date < today;
     return {
@@ -75,9 +79,10 @@ export function buildPlan(input: PlanInput): Plan {
   // marked short: they're the final readiness check.
   const flexible: PlanItem[] = [];
   for (const item of open) {
-    const day = item.fixedDate ? days.find((d) => d.date === item.fixedDate && !d.isPast) : undefined;
+    const date = item.focusDay ? focusDays[item.focusDay - 1] : undefined;
+    const day = date ? days.find((d) => d.date === date && !d.isPast) : undefined;
     if (day) day.items.push(item);
-    else if (!item.fixedDate) flexible.push(item);
+    else if (!item.focusDay) flexible.push(item);
   }
 
   const future = days.filter((d) => !d.isPast);
@@ -117,5 +122,5 @@ export function buildPlan(input: PlanInput): Plan {
 }
 
 function flexibleUsed(d: PlanDay): number {
-  return d.items.filter((i) => !i.fixedDate).reduce((s, i) => s + i.minutes, 0);
+  return d.items.filter((i) => !i.focusDay).reduce((s, i) => s + i.minutes, 0);
 }

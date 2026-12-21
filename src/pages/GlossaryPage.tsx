@@ -1,21 +1,22 @@
 import { useMemo, useState } from 'react';
 import { decks } from '../content';
-import { useSignedIn, useVisibleCards } from '../state/useCards';
+import { useVisibleCards } from '../state/useCards';
+import { useProfile } from '../state/useFirm';
 import type { DeckId } from '../content/types';
-import { ConfirmFirm } from '../components/ui';
+import { ConfirmSetup } from '../components/ui';
 
 export default function GlossaryPage() {
   const flashcards = useVisibleCards();
-  const signedIn = useSignedIn();
+  const firm = useProfile()?.firmShort;
   const [q, setQ] = useState('');
   const [deck, setDeck] = useState<DeckId | 'all'>('all');
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return flashcards
       .filter((c) => deck === 'all' || c.deck === deck)
-      .filter((c) => !needle || `${c.term} ${c.definition} ${c.example ?? ''} ${signedIn ? c.firmNote ?? '' : ''}`.toLowerCase().includes(needle))
+      .filter((c) => !needle || `${c.term} ${c.definition} ${c.example ?? ''} ${c.firmNote ?? ''}`.toLowerCase().includes(needle))
       .sort((a, b) => a.term.localeCompare(b.term));
-  }, [q, deck, flashcards, signedIn]);
+  }, [q, deck, flashcards]);
 
   return (
     <div className="stack">
@@ -46,8 +47,8 @@ export default function GlossaryPage() {
             <dd>
               {c.definition}
               {c.example && <div className="fc-example">{c.example}</div>}
-              {signedIn && c.firmNote && <div className="fc-example fc-firm">At Firm: {c.firmNote}</div>}
-              {c.confirmAtFirm && <ConfirmFirm />}
+              {c.firmNote && <div className="fc-example fc-firm">{firm ? `At ${firm}` : 'At the firm'}: {c.firmNote}</div>}
+              {c.confirmSetup && <ConfirmSetup />}
             </dd>
           </div>
         ))}

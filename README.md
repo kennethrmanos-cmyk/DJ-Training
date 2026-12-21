@@ -68,7 +68,8 @@ The repo is public, so personal material stays out of it:
 - Personal answer outlines, pitch, 30-60-90 plan, extra questions and similar live in `src/private/*.ts` on your laptop. That folder is git-ignored. Each file exports `privateItems` (a key → data map).
 - To publish them to your account: run `npm run dev`, sign in, then **Sync & settings → Private interview content → Upload**. They go to the `private_content` table, readable only by you.
 - The deployed site loads them only after you sign in and clears them from the device when you sign out. Signed out, the app is a generic "DeepJudge Training" site.
-- `src/private/terms.ts` can list words that must never appear in public content (names, places). `npm test` fails if any public content contains them.
+- `src/private/firm.ts` holds the firm and interview: `profile` (firm name, interview date and time, location) and `firm-pack` (firm-specific lesson pages, sources, flashcard notes, resources, questions). After upload, the title, countdown, study-plan end date and "confirm at …" tags use them. Without it, set the date under **Sync & settings → Interview date**.
+- `src/private/terms.ts` lists words that must never appear in public files (`firmTerms`, `personalTerms`). `npm test` scans every public file for them.
 - Before every commit, run `git status` and check nothing personal is staged.
 
 ## Adding content
@@ -86,11 +87,11 @@ All content is TypeScript data in `src/content/`. Components read it, so adding 
 | A role play | `src/content/interview/roleplays.ts` | Every node has exactly one 10-point reply; every `next` exists; the best path ends |
 | A rapid-fire question | `src/content/interview/rapidfire.ts` | Unique id; each topic keeps at least 4 questions |
 | A simulator document, challenge or puzzle | `src/content/simulator/docs.ts`, `challenges.ts` | The model route of each challenge must find its answer; fictional names only |
-| A study-plan item | `src/content/studyPlan.ts` | Use `moduleIds` or `badgeId` to tick it automatically; `fixedDate` pins it to a day |
+| A study-plan item | `src/content/studyPlan.ts` | Use `moduleIds` or `badgeId` to tick it automatically; `focusDay: 1 | 2 | 3` pins it to one of the last three days before the interview |
 
 Lesson pages are lists of blocks: `p`, `list`, `pairs`, `tip`, `warn`, `example`, `confirm`. Text supports `**bold**` and `` `code` ``. Cite a source from `academy/sources.ts` or `levels/sources.ts` on every lesson.
 
-A firm-specific page, block, source, card note or question is marked (`firm: true`, `firmNote`, `firmOnly`) so it only shows when signed in. The content tests fail if unmarked public text names the firm.
+Firm-specific pages, sources, card notes and questions don't go in `src/content/` at all: put them in the private firm pack (`src/private/firm.ts`, type `FirmPack`) and upload it. `src/privacy.test.ts` fails if any public file contains a word from your private `src/private/terms.ts`.
 
 Example flashcard:
 

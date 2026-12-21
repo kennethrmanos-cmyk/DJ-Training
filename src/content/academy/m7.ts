@@ -24,16 +24,8 @@ export const m7: Module = {
             { type: 'p', text: 'Thomson Reuters and DeepJudge announced a partnership in October 2025. It is a partnership, not an acquisition: Thomson Reuters offers DeepJudge alongside CoCounsel, and DeepJudge search is built into CoCounsel Legal.' },
           ],
         },
-        {
-          heading: 'At Firm',
-          firm: true,
-          blocks: [
-            { type: 'p', text: 'Per the Thomson Reuters case study, Firm deployed **CoCounsel Legal** firmwide in early 2026 and integrated **DeepJudge** into it, so attorneys can use the firm’s internal knowledge alongside Westlaw research. Supporting that connection is likely part of the job.' },
-            { type: 'confirm', text: 'Which CoCounsel flow Firm’s attorneys see (the newer automatic one or the older Attach menu) is a great question for interview day.' },
-          ],
-        },
       ],
-      sources: [S.trPartnership, S.hron, S.firmCase],
+      sources: [S.trPartnership, S.hron],
     },
     {
       id: 'dj7-2',

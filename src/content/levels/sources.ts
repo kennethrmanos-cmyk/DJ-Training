@@ -41,7 +41,6 @@ export const L = {
   aba: A.aba,
   entra: A.entra,
   typicalSetup: A.typicalSetup,
-  firmCase: A.firmCase,
   product: A.product,
   security: A.security,
   guide: A.guide,

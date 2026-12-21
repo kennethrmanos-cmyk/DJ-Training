@@ -23,7 +23,6 @@ export const S = {
   hron: { title: 'Thomson Reuters CTO Joel Hron on the DeepJudge Deal (Artificial Lawyer, Jun 2026)', url: 'https://www.artificiallawyer.com/2026/06/23/thomson-reuters-cto-joel-hron-on-the-deepjudge-deal/' },
   tgir: { title: 'The Geek in Review, Ep. 224, with DeepJudge co-founders (Oct 2023)', url: 'https://www.geeklawblog.com/2023/10/paulina-grnarova-and-yannic-kilcher-from-deepjudge-ai-unlocking-institutional-knowledge-how-ai-is-transforming-legal-search-tgir-ep-224.html' },
   customers: { title: 'DeepJudge: Customers', url: 'https://www.deepjudge.ai/customers' },
-  firmCase: { title: 'Thomson Reuters case study: CoCounsel and DeepJudge fuel growth at the firm', url: 'https://legal.thomsonreuters.com/en/insights/case-studies/cocounsel-and-deepjudge-fuel-growth-at-a-law-firm', firm: true },
   ecosystem: { title: 'DeepJudge: Ecosystem (connectors, AI platforms, MCP server, Agent Handoff Protocol)', url: 'https://www.deepjudge.ai/ecosystem' },
   workflowsNews: { title: 'DeepJudge unveils Legal AI Workflows (Mar 2025)', url: 'https://www.deepjudge.ai/news/deepjudge-unveils-legal-ai-workflows----the-first-to-seamlessly-connect-ai-to-the-full-scale-of-firms-internal-data' },
   adaptAgents: { title: 'DeepJudge blog: Adapting workflow agents to the specific needs of a firm', url: 'https://www.deepjudge.ai/blog/adapt-workflow-agents-to-specific-needs-of-my-firm' },

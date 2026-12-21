@@ -18,7 +18,7 @@ export function ratingFor(p: Progress, id: string): number | null {
 
 /** Next interview drill: unrated questions first (DeepJudge ones first), then the lowest-rated. */
 export function nextDrillRef(p: Progress, questions: InterviewQuestion[]): ActivityRef | null {
-  const pool = questions.filter((q) => !q.firmOnly);
+  const pool = questions;
   if (!pool.length) return null;
   const score = (q: InterviewQuestion) => (ratingFor(p, q.id) ?? 0) * 10 + (q.deepjudge ? 0 : 1);
   const q = [...pool].sort((a, b) => score(a) - score(b))[0];

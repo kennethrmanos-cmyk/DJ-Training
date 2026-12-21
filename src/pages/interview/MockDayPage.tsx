@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { rolePlays } from '../../content/interview/roleplays';
-import { interviewQuestions } from '../../content/interview/questions';
 import type { PrivateStar } from '../../content/interview/types';
 import { useProgress } from '../../state/ProgressContext';
 import { useSignedIn } from '../../state/useCards';
@@ -12,6 +11,7 @@ import { rateDrill, starKey } from '../../lib/interview';
 import { AREA_LABELS } from '../../lib/scoring';
 import { MicButton, Rating, Timer, useCountdown } from '../../components/interview/DrillKit';
 import { Card, DeviceTag, ProgressBar } from '../../components/ui';
+import { useInterviewQuestions } from '../../state/useFirm';
 
 function useMock(): [MockState | null, (m: MockState | null) => void] {
   const { progress, update } = useProgress();
@@ -20,10 +20,10 @@ function useMock(): [MockState | null, (m: MockState | null) => void] {
 
 export default function MockDayPage() {
   const { progress } = useProgress();
-  const signedIn = useSignedIn();
   const who = useInterviewer();
+  const allQs = useInterviewQuestions();
   const [mock, setMock] = useMock();
-  const qIds = interviewQuestions.filter((q) => signedIn || !q.firmOnly).map((q) => q.id);
+  const qIds = allQs.map((q) => q.id);
 
   function start() {
     if (mock && !window.confirm('Start a new mock interview day? Your current one will be replaced.')) return;
@@ -48,7 +48,7 @@ export default function MockDayPage() {
           <li>Five timed interview questions, always including the tech-admin question (~15 min)</li>
         </ol>
         <p className="small muted">
-          You can split it across two days (e.g. the last two days): progress saves and syncs. You finish with a readiness score by area.{' '}
+          You can split it across two days (for example, the last two days before your interview): progress saves and syncs. You finish with a readiness score by area.{' '}
           <DeviceTag device="phone" />
         </p>
         <button className="btn" onClick={start}>
@@ -129,10 +129,11 @@ export default function MockDayPage() {
 export function MockQuestionsPage() {
   const { update } = useProgress();
   const [mock, setMock] = useMock();
+  const allQs = useInterviewQuestions();
   const signedIn = useSignedIn();
   const remaining = mock ? mock.questions.filter((id) => mock.ratings[id] === undefined) : [];
   const id = remaining[0];
-  const q = interviewQuestions.find((x) => x.id === id);
+  const q = allQs.find((x) => x.id === id);
   const star = usePrivate<PrivateStar>(starKey(id ?? ''));
   const timer = useCountdown(120);
   const [answer, setAnswer] = useState('');

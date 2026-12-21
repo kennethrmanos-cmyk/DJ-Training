@@ -111,15 +111,8 @@ export const m10: Module = {
             { type: 'example', text: '“I’m not asking you to change how you practice. Give me five minutes and one brief you wish you could find faster.”' },
           ],
         },
-        {
-          heading: 'At Firm',
-          firm: true,
-          blocks: [
-            { type: 'p', text: 'Firm’s story is the **“shared-knowledge philosophy”**: every office working from the same knowledge. Tie training to that: “a Charlotte associate can reuse Atlanta’s best qualified immunity brief in a minute.” Also link it to the case study goals: faster ramp-up in unfamiliar practice areas, and consistent work for clients and carriers.' },
-          ],
-        },
       ],
-      sources: [S.guide, S.security, S.firmCase],
+      sources: [S.guide, S.security],
     },
   ],
   quiz: [

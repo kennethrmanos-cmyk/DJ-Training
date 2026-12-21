@@ -1,7 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useProgress } from '../state/ProgressContext';
 import { downloadJson } from '../lib/storage';
-import { isoDate } from '../lib/dates';
+import { isoDate, prettyDate } from '../lib/dates';
+import { setSingle } from '../lib/progress';
+import { useProfile } from '../state/useFirm';
 import { Card } from '../components/ui';
 import PrivateUpload from '../components/PrivateUpload';
 
@@ -127,6 +129,8 @@ export default function SettingsPage() {
       </Card>
       {email && <PrivateUpload />}
 
+      <InterviewDateCard />
+
       <Card title="Backup">
         <p className="small muted">A copy of all your progress as a file, in case sync isn't set up yet.</p>
         <div className="row">
@@ -184,5 +188,28 @@ export default function SettingsPage() {
         )}
       </Card>
     </div>
+  );
+}
+
+/** The study plan runs to the day before this date. An uploaded private profile overrides it. */
+function InterviewDateCard() {
+  const { progress, update } = useProgress();
+  const profile = useProfile();
+  const value = progress.settings.v.targetDate ?? '';
+  const set = (d: string) => update((p) => setSingle(p, 'settings', { ...p.settings.v, targetDate: d || undefined }));
+  return (
+    <Card title="Interview date">
+      {profile ? (
+        <p className="small muted">Set by your private profile: {prettyDate(isoDate(new Date(Date.parse(profile.interviewAt))))}.</p>
+      ) : (
+        <>
+          <p className="small muted">The study plan runs to the day before this date; the last three days focus on role plays and rapid-fire. Without a date it covers the next two weeks.</p>
+          <div className="form">
+            <label htmlFor="interview-date">Interview date</label>
+            <input id="interview-date" type="date" value={value} min={isoDate()} onChange={(e) => set(e.target.value)} />
+          </div>
+        </>
+      )}
+    </Card>
   );
 }

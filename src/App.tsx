@@ -1,6 +1,5 @@
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
-import { useProgress } from './state/ProgressContext';
 import { NAV, PHONE_TABS } from './nav';
 import { CURRENT_PHASE } from './content';
 import SyncBadge from './components/SyncBadge';
@@ -37,6 +36,7 @@ import PitchPage from './pages/interview/PitchPage';
 import Plan306090Page from './pages/interview/Plan306090Page';
 import AskPage from './pages/interview/AskPage';
 import MockDayPage, { MockQuestionsPage } from './pages/interview/MockDayPage';
+import { useProfile } from './state/useFirm';
 import LearnPage from './pages/learn/LearnPage';
 import ExamPage from './pages/learn/ExamPage';
 
@@ -46,11 +46,11 @@ export default function App() {
     // Braces matter: newer Chrome returns a Promise from scrollTo, and React would treat it as a cleanup function.
     window.scrollTo(0, 0);
   }, [pathname]);
-  // Anything that names Firm as the candidate's interview only shows after sign-in.
-  const signedIn = !!useProgress().email;
+  // The firm's name comes from private content, so it only shows after sign-in.
+  const firm = useProfile()?.firmShort;
   useEffect(() => {
-    document.title = signedIn ? 'Firm DeepJudge Training' : 'DeepJudge Training';
-  }, [signedIn]);
+    document.title = firm ? `${firm} DeepJudge Training` : 'DeepJudge Training';
+  }, [firm]);
 
   return (
     <div className="shell">
@@ -69,7 +69,7 @@ export default function App() {
         <NavLink to="/" className="brand">
           <span className="brand-mark">DJ</span>
           <span className="brand-text">
-            {signedIn ? 'Firm DeepJudge' : 'DeepJudge'} <span className="brand-sub">Training</span>
+            {firm ? `${firm} DeepJudge` : 'DeepJudge'} <span className="brand-sub">Training</span>
           </span>
         </NavLink>
         <SyncBadge />

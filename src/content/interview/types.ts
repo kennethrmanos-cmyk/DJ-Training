@@ -30,8 +30,6 @@ export interface InterviewQuestion {
   outline: string[];
   /** DeepJudge-specific question. */
   deepjudge?: boolean;
-  /** Names the interview firm: shown only when signed in. */
-  firmOnly?: boolean;
 }
 
 /** Shape of a private answer, stored in Supabase private_content as `star:<questionId>`. */

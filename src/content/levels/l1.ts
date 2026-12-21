@@ -47,16 +47,8 @@ export const l1: Module = {
             { type: 'warn', text: 'Defense counsel and coverage counsel are kept separate on the same claim, because defense counsel’s loyalty runs to the insured. In a DMS, that separation is often enforced with security and **ethical walls**, which DeepJudge respects.' },
           ],
         },
-        {
-          heading: 'At Firm',
-          firm: true,
-          blocks: [
-            { type: 'p', text: 'the firm is an Am Law 200 firm that is mostly insurance defense litigation: hundreds of attorneys in many offices and states, a large headquarters. Clients are mostly insurers and the businesses, professionals and public entities being sued. Attorneys bill carriers hourly under strict billing guidelines.' },
-            { type: 'tip', text: 'Your claims and coverage background is a real asset here: you already speak the carrier’s language.' },
-          ],
-        },
       ],
-      sources: [L.dutyToDefend, L.ror, L.declaratory, L.practice, L.firmCase],
+      sources: [L.dutyToDefend, L.ror, L.declaratory, L.practice],
     },
     {
       id: 'lv1-2',

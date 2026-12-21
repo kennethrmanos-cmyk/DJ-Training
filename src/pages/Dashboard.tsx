@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useProgress } from '../state/ProgressContext';
 import { useIsPhone } from '../state/useIsPhone';
 import { sessionSources } from '../state/sessionSources';
-import { countdown, INTERVIEW_AT, isoDate, PLAN_END } from '../lib/dates';
+import { countdown, isoDate } from '../lib/dates';
+import { useProfile, usePlanWindow } from '../state/useFirm';
 import { AREA_LABELS, RANKS, rankFor, totalXp, weakestArea, areaScores } from '../lib/scoring';
 import { BUDGETS, buildSession } from '../lib/session';
 import { buildPlan } from '../lib/planner';
@@ -33,7 +34,9 @@ export default function Dashboard() {
   }, []);
 
   const today = isoDate(new Date(now));
-  const cd = countdown(now);
+  const profile = useProfile();
+  const win = usePlanWindow(today);
+  const cd = win.target !== null ? countdown(now, win.target) : null;
   const xp = totalXp(progress);
   const rank = rankFor(xp);
   const weakest = weakestArea(progress);
@@ -44,8 +47,8 @@ export default function Dashboard() {
   const plan = useMemo(() => {
     const done = planDoneIds(progress, planItems, allModules);
     const statuses = Object.fromEntries(liveEntries(progress, 'plan'));
-    return buildPlan({ today, items: planItems, done, statuses, dailyMinutes: progress.settings.v.dailyMinutes });
-  }, [progress, today]);
+    return buildPlan({ today, items: planItems, done, statuses, dailyMinutes: progress.settings.v.dailyMinutes, end: win.end, focusDays: win.focusDays });
+  }, [progress, today, win]);
   const todayPlan = plan.days.find((d) => d.isToday);
 
   const lessonsDone = new Set(liveEntries(progress, 'lessons').filter(([, d]) => d).map(([id]) => id));
@@ -60,9 +63,11 @@ export default function Dashboard() {
   return (
     <div className="stack">
       <h1 className="sr-only">Home</h1>
-      {signedIn ? (
+      {signedIn && cd ? (
       <section className="hero">
-        <div className="hero-label">Second-round interview · the firm</div>
+        <div className="hero-label">
+          {profile ? `${profile.interviewLabel ?? 'Interview'} · ${profile.firmName}` : 'Your interview'}
+        </div>
         {cd.past ? (
           <div className="hero-count">Interview day is here. Good luck!</div>
         ) : (
@@ -72,8 +77,8 @@ export default function Dashboard() {
           </div>
         )}
         <div className="hero-sub">
-          {new Date(INTERVIEW_AT).toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })}{' '}
-          Eastern · the firm's office
+          {new Date(win.target!).toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}
+          {profile?.location && ` · ${profile.location}`}
         </div>
       </section>
       ) : (
@@ -217,7 +222,7 @@ export default function Dashboard() {
       </Card>
 
       <Card title="Today in your study plan">
-        {today > PLAN_END ? (
+        {today > win.end ? (
           <p>The study plan is finished. You're ready.</p>
         ) : todayPlan && todayPlan.items.length ? (
           <ul className="plain">

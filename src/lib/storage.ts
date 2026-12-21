@@ -1,13 +1,22 @@
 import type { Progress } from './types';
 import { emptyProgress, normalize } from './progress';
 
-// Don't rename this key: existing progress on your devices is stored under it.
 const KEY = 'dj-training-progress-v1';
+// Earlier builds used a different prefix; read that once so no progress is lost.
+const LEGACY = /-training-progress-v1$/;
+
+function legacyRaw(): string | null {
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k !== KEY && LEGACY.test(k)) return localStorage.getItem(k);
+  }
+  return null;
+}
 
 /** Loads progress from this browser. Never throws: bad or missing data gives a fresh start. */
 export function loadLocal(): Progress {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(KEY) ?? legacyRaw();
     return normalize(raw ? JSON.parse(raw) : null);
   } catch {
     return emptyProgress();

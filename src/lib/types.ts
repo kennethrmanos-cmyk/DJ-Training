@@ -57,6 +57,8 @@ export interface ResumePoint {
 
 export interface Settings {
   dailyMinutes: number; // typical minutes per study day, used by the planner
+  /** Interview or target date (YYYY-MM-DD), used when no private profile is loaded. */
+  targetDate?: string;
 }
 
 export interface Progress {

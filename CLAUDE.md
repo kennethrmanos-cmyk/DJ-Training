@@ -1,7 +1,11 @@
-# Firm DeepJudge Training Simulator
+# DeepJudge Training Simulator
 
 ## Goal
-An interactive training app for the candidate's second-round interview for **Legal Technology Platform Administrator (DeepJudge)** at the firm (Firm), **Tue interview day, 2026, 3:00 PM ET**. It simulates the job (Tier 1 DeepJudge support, admin, training, adoption) rather than being a static manual. The original brief, with all facts about Firm, DeepJudge and the candidate's background, is `Private_Brief_Claude_Code_Prompt.md` (kept local, git-ignored, because the repo is public). Re-read its facts sections before finishing any content phase; never present a guess about Firm's setup as fact (mark it "Typical setup: confirm at Firm").
+An interactive training app that prepares one candidate for an interview for a **legal technology platform administrator (DeepJudge)** role at a law firm. It simulates the job (Tier 1 DeepJudge support, admin, training, adoption) rather than being a static manual.
+
+The firm, the candidate, the interview date and the original brief are private: see `src/private/notes.md` (git-ignored; imported below, so it loads automatically on the laptop that has it). Never present a guess about the firm's setup as fact (mark it "Typical setup: confirm with the firm").
+
+@src/private/notes.md
 
 ## Stack
 - Vite + React + TypeScript, plain CSS (`src/styles.css`; theme colors are CSS variables at the top).
@@ -23,12 +27,12 @@ An interactive training app for the candidate's second-round interview for **Leg
 - `src/pages/`, `src/components/`, `src/nav.ts` (sections and the phase that delivers each).
 
 ## Private content (never in the public repo)
-The repo is public (free GitHub Pages). Personal interview content — STAR answers, the candidate's background, notes about the Firm interviewers, the "why Firm" pitch, the 30-60-90 plan — must NOT go in `src/content/` or any committed file.
+The repo is public (free GitHub Pages). Personal interview content (STAR answers, the candidate's background, notes about the interviewers, the "why this firm" pitch, the 30-60-90 plan) and anything naming the firm, the candidate or the interview date must NOT go in `src/content/` or any committed file, including this one.
 - Source files live in `src/private/` (git-ignored) on the laptop only.
 - They're uploaded to the Supabase `private_content` table (RLS: owner only, key + JSON per item) from the app while signed in, using the user's own session (no service key).
 - The deployed app loads them only after sign-in; signed out, those screens show public generic content (question, why they ask it, tip) plus "Sign in to see your answers".
 - Before each commit, check `git status` for anything personal.
-- Signed out, the UI is generic "DeepJudge Training": no interview banner, no "Firm" title, "confirm with the firm" tags. Anything naming Firm as the interview firm renders only when signed in (`useSignedIn()`). Flashcards: keep `definition` firm-neutral; put Firm-specific detail in `firmNote`, and set `firmOnly: true` for cards entirely about Firm. Use `useVisibleCards()` rather than importing `flashcards` directly in pages.
+- Firm-specific content lives in `src/private/firm.ts`: `profile` (firm name, interview date and time, location) and `firm-pack` (extra lesson pages inserted at a position, sources, flashcard notes, firm-only cards, resources and questions; type `FirmPack` in `src/content/types.ts`). It loads from Supabase after sign-in through `src/state/useFirm.ts` (`useProfile`, `useFirmPack`, `useFirmName`, `useInterviewQuestions`, `usePlanWindow`). Signed out, or before upload, the UI is generic "DeepJudge Training" with "confirm with the firm" tags. Use `useVisibleCards()` rather than importing `flashcards` directly in pages.
 - This hides things on screen only. The public repo and JS bundle still contain the strings (the repo was renamed to DJ-Training so the URL doesn't name the firm).
 
 ## Academy content
@@ -36,7 +40,7 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - Lesson ids `djN-M`, question ids `djN-qM` (review ids become `q:djN-qM`). Lesson text supports `**bold**` and backticks.
 - Cite sources from `src/content/academy/sources.ts` on every lesson.
 - **DeepJudge's public user guide (deepjudge.ai/test-guide-pages/*) went offline in Dec 2026.** Guide facts come from the brief's summary plus search-engine snippets; newer facts come from deepjudge.ai/product, /security, /learn, news pages and Thomson Reuters help pages. CoCounsel has two documented flows (older Attach dropdown, newer "Refine in DeepJudge", up to 200 docs); teach both and mark "confirm".
-- `src/content/content.test.ts` fails if any public text names the firm outside `firm`-marked pages, blocks or sources. Keep it passing.
+- `src/privacy.test.ts` scans every public file (src, README, CLAUDE.md, config, workflow) for the words in `src/private/terms.ts` (`firmTerms`, `personalTerms`), via `src/privacyTerms.ts`. The word lists are private, so it runs on the laptop; CI skips it. Run `npm test` before every commit and keep it passing.
 
 ## Search Simulator
 - Content: `src/content/simulator/` (`docs.ts` fictional library and "View as" users, `challenges.ts` challenges and "Fix my search" puzzles). Engine: `src/lib/simSearch.ts` (synonym-based "semantic" matching, + - "quotes", Boolean Mode, pre-sets, filters, dates, duplicates, permissions, share links).
@@ -49,7 +53,7 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - Logic: `src/lib/tickets.ts` (scoring, shift clock, queue, response targets P1 15 min / P2 1 h / else 24 h, report card). A shift in progress is saved as JSON in `notes['ticket-shift']`, so it syncs. Ticket scores go in `tickets`.
 
 ## Interview Prep
-- Public, generic questions: `src/content/interview/questions.ts` (`firmOnly` for firm-specific ones); drills (60-second explainer, 5-minute demo) in `drills.ts`.
+- Public, generic questions: `src/content/interview/questions.ts` (firm-specific ones go in the private firm pack); drills (60-second explainer, 5-minute demo) in `drills.ts`.
 - Personal answer outlines: `src/private/*.ts` export `privateItems` (keys `star:<questionId>`). Upload from Settings → Private interview content while signed in (runs on the laptop dev server, since `src/private/` isn't in the deployed build). `src/state/PrivateContent.tsx` loads them from Supabase after sign-in and clears the device cache on sign-out.
 - Ratings go in `interview`; typed answers in `notes['answer-<id>']`.
 
@@ -57,13 +61,13 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - Levels 1–4 are `Module`s in `src/content/levels/lN.ts` (ids `lvN`, lessons `lvN-M`, questions `lvN-qM`, 8-question checkpoint), with `track: 'levelN'` and an `area`. They reuse the Academy pages under `/learn/...` (`moduleRoute`, `moduleLabel`, `moduleArea` in `src/lib/academy.ts`). `allModules` = Academy + Levels.
 - Level 5 = Interview Prep plus the final exam (`/learn/exam`, 25 questions, about half DeepJudge, `src/lib/mock.ts`, badge `badge-certified`).
 
-## Interview format (from the recruiter)
-- interview day is one-on-one with the future supervisor: role plays and specific technical questions, no hands-on skills test. Weight practice toward those.
+## Interview format
+- The interview is one-on-one with the future supervisor: role plays and specific technical questions, no hands-on skills test. Weight practice toward those.
 - Role plays: `src/content/interview/roleplays.ts` (branching nodes; each node has exactly one 10-point reply; tests check branches end). Scores in `quizzes` under the role play id, area interview. The interviewer's name comes from private content (`interviewer`), never public code.
 - Technical rapid-fire: `src/content/interview/rapidfire.ts` (30+ questions, six topics); round scores in `quizzes['rapid-fire']`, misses in `notes['rapid-missed']`.
 - Mock interview day (`/interview/mock`, `notes['mock-day']`): exam warm-up, three role plays (attorney, paralegal, manager), 15 rapid-fire, five timed questions always including `iq-tech-admin-gap`; readiness weighted toward interview and DeepJudge.
 - Pitch builder, 30-60-90 and questions to ask: generic scaffolding in `src/content/interview/prep.ts`; personal versions are private keys `pitch`, `plan-306090`, `ask-extra`, `interviewer` (in `src/private/prep.ts`).
-- `MOCK_DAYS` (the last three days) are focus days in the planner; their pinned items are role plays, rapid-fire and the tech-admin answer.
+- The study plan runs to the day before the interview (`planWindow` in `src/lib/dates.ts`): the date comes from the private `profile`, else `settings.targetDate`, else two weeks out. The last three days are focus days; plan items pin to them with `focusDay: 1 | 2 | 3` (role plays, rapid-fire and the tech-admin answer).
 - `content.test.ts` also fails on personal names (interviewers, employer, home town) in public content.
 
 ## Accessibility

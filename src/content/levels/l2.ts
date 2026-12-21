@@ -121,14 +121,6 @@ export const l2: Module = {
           ],
         },
         {
-          heading: 'At Firm',
-          firm: true,
-          blocks: [
-            { type: 'p', text: 'Per the Thomson Reuters case study, Firm deployed CoCounsel Legal firmwide in early 2026 with DeepJudge integrated, and you were told the firm uses Copilot heavily. Firm’s Litify job postings suggest it uses Litify for case management.' },
-            { type: 'confirm', text: 'Confirm at Firm: which tool the firm recommends for which task, and whether Litify is in use.' },
-          ],
-        },
-        {
           heading: 'Litify basics',
           blocks: [
             { type: 'p', text: '**Litify** is legal case and practice management built on **Salesforce**: matters, intake, tasks, documents and reporting. If a firm uses it, matter data may live there while documents live in the DMS.' },
@@ -137,7 +129,7 @@ export const l2: Module = {
           ],
         },
       ],
-      sources: [L.copilot, L.trPartnership, L.litify, L.firmCase],
+      sources: [L.copilot, L.trPartnership, L.litify],
     },
   ],
   quiz: [

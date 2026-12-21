@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Device } from '../lib/types';
-import { useProgress } from '../state/ProgressContext';
+
+import { useProfile } from '../state/useFirm';
 
 export function ProgressBar({ value, label }: { value: number; label?: string }) {
   const pct = Math.round(Math.min(1, Math.max(0, value)) * 100);
@@ -19,15 +20,12 @@ export function DeviceTag({ device }: { device: Device }) {
   );
 }
 
-export function ConfirmFirm() {
-  const signedIn = !!useProgress().email;
-  return signedIn ? (
-    <span className="tag tag-confirm" title="We don't know Firm's exact setup. Ask on interview day.">
-      Typical setup: confirm at Firm
-    </span>
-  ) : (
-    <span className="tag tag-confirm" title="Setups vary from firm to firm.">
-      Typical setup: confirm with the firm
+/** "Typical setup" tag; names the firm only once private content has loaded. */
+export function ConfirmSetup() {
+  const firm = useProfile()?.firmShort;
+  return (
+    <span className="tag tag-confirm" title="Setups vary from firm to firm: ask in the interview.">
+      {firm ? `Typical setup: confirm at ${firm}` : 'Typical setup: confirm with the firm'}
     </span>
   );
 }

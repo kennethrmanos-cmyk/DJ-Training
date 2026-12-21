@@ -9,9 +9,7 @@ export const resourceGroups: ResourceGroup[] = [
     items: [
       { id: 'r-product', kind: 'guide', title: 'DeepJudge: Product overview', url: 'https://www.deepjudge.ai/product', minutes: 5, why: 'Knowledge Search, AI Workflows and deployment options in DeepJudge’s own words.' },
       { id: 'r-security', kind: 'guide', title: 'DeepJudge: Security', url: 'https://www.deepjudge.ai/security', minutes: 5, why: 'Permissions sync, ethical walls, hosting options, ISO 27001 and “we don’t train on your data.” Interview-ready talking points.' },
-      { id: 'r-firm-case', kind: 'article', firmOnly: true, title: 'Thomson Reuters case study: CoCounsel and DeepJudge at the firm', url: 'https://legal.thomsonreuters.com/en/insights/case-studies/cocounsel-and-deepjudge-fuel-growth-at-a-law-firm', minutes: 8, why: 'Firm’s own story: shared-knowledge philosophy, the managing partner and the COO quotes, Am Law 200 growth.' },
       { id: 'r-customers', kind: 'video', title: 'DeepJudge customer stories and videos', url: 'https://www.deepjudge.ai/customers', minutes: 15, why: 'Short videos from firms using DeepJudge: how they describe the value.' },
-      { id: 'r-firm-video', kind: 'video', firmOnly: true, title: 'the managing partner (Firm Managing Partner) customer video', url: 'https://www.deepjudge.ai/customers', minutes: 3, why: 'On the Customers page under “DeepJudge in Their Words.” Watch how Firm’s managing partner talks about the platform.' },
     ],
   },
   {

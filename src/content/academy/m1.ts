@@ -106,16 +106,6 @@ export const m1: Module = {
           ],
         },
         {
-          heading: 'At Firm',
-          firm: true,
-          blocks: [
-            { type: 'p', text: 'A 2026 Thomson Reuters case study covers Firm: **CoCounsel Legal deployed firmwide in early 2026, integrated with DeepJudge**, with Westlaw Advantage behind the research. Hundreds of attorneys across many offices and states. Firm rose to **a higher spot on the Am Law 200** in 2026, one of the biggest jumps.' },
-            { type: 'p', text: 'Managing Partner **the managing partner**: “Our firm has a **shared-knowledge philosophy** that’s really integral to who we are… DeepJudge in CoCounsel Legal allows us to utilize that platform throughout the country.” COO **the COO**: “To grow successfully, we have to give great service to our clients.”' },
-            { type: 'p', text: 'Stated goals: consistent quality across offices as the firm grows, preserving institutional knowledge, faster ramp-up for associates in unfamiliar practice areas, and more predictable costs for clients. the managing partner also appears in a customer video on DeepJudge’s Customers page.' },
-            { type: 'tip', text: 'Use the phrase “shared-knowledge philosophy” in the interview. It shows you read their own story.' },
-          ],
-        },
-        {
           heading: 'Timeline: what’s new',
           blocks: [
             { type: 'list', items: [
@@ -129,7 +119,7 @@ export const m1: Module = {
           ],
         },
       ],
-      sources: [S.firmCase, S.customers, S.lawnextWorkflows, S.hron, S.supersearch, S.agentSkills, S.dynamicCollections],
+      sources: [S.customers, S.lawnextWorkflows, S.hron, S.supersearch, S.agentSkills, S.dynamicCollections],
     },
   ],
   quiz: [

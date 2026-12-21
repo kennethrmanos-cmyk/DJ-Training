@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Block, Source } from '../content/types';
-import { ConfirmFirm } from './ui';
-import { useSignedIn } from '../state/useCards';
+import { ConfirmSetup } from './ui';
 
 /** Renders **bold** and `code` inside lesson text. */
 export function Inline({ text }: { text: string }) {
@@ -21,7 +20,7 @@ function Callout({ kind, title, children }: { kind: string; title?: string; chil
   const labels: Record<string, string> = { tip: 'Tip', warn: 'Watch out', example: 'Example', confirm: '' };
   return (
     <div className={`callout callout-${kind}`}>
-      {kind === 'confirm' ? <ConfirmFirm /> : <strong className="callout-title">{title ?? labels[kind]}</strong>}
+      {kind === 'confirm' ? <ConfirmSetup /> : <strong className="callout-title">{title ?? labels[kind]}</strong>}
       <div>{children}</div>
     </div>
   );
@@ -68,21 +67,17 @@ export function BlockView({ block }: { block: Block }) {
 }
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
-  const signedIn = useSignedIn();
   return (
     <>
-      {blocks
-        .filter((b) => signedIn || !b.firm)
-        .map((b, i) => (
-          <BlockView key={i} block={b} />
-        ))}
+      {blocks.map((b, i) => (
+        <BlockView key={i} block={b} />
+      ))}
     </>
   );
 }
 
 export function SourceList({ sources }: { sources: Source[] }) {
-  const signedIn = useSignedIn();
-  const shown = sources.filter((s) => signedIn || !s.firm);
+  const shown = sources;
   if (!shown.length) return null;
   return (
     <section className="sources">

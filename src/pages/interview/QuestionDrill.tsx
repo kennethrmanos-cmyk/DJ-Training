@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { interviewQuestions } from '../../content/interview/questions';
 import { CATEGORY_LABELS, type PrivateStar } from '../../content/interview/types';
 import { useProgress } from '../../state/ProgressContext';
-import { useSignedIn } from '../../state/useCards';
 import { usePrivate } from '../../state/PrivateContent';
 import { answerKey, rateDrill, ratingFor, starKey } from '../../lib/interview';
 import { getEntry } from '../../lib/progress';
 import { markStepDone } from '../../lib/activity';
 import { MicButton, Rating, Timer, useCountdown } from '../../components/interview/DrillKit';
+import { useInterviewQuestions } from '../../state/useFirm';
+import { useSignedIn } from '../../state/useCards';
 
 export default function QuestionRoute() {
   const { id } = useParams();
@@ -20,7 +20,7 @@ function QuestionDrill() {
   const [params] = useSearchParams();
   const { progress, update } = useProgress();
   const signedIn = useSignedIn();
-  const visible = interviewQuestions.filter((q) => signedIn || !q.firmOnly);
+  const visible = useInterviewQuestions();
   const idx = visible.findIndex((q) => q.id === id);
   const q = visible[idx];
   const star = usePrivate<PrivateStar>(starKey(id ?? ''));

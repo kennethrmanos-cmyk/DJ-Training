@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
-import { interviewQuestions } from '../../content/interview/questions';
 import { CATEGORY_LABELS, type QuestionCategory } from '../../content/interview/types';
 import { explainer, demoScript } from '../../content/interview/drills';
 import { useProgress } from '../../state/ProgressContext';
-import { useSignedIn } from '../../state/useCards';
 import { ratingFor } from '../../lib/interview';
 import { Card, DeviceTag, ProgressBar } from '../../components/ui';
 import { rolePlays } from '../../content/interview/roleplays';
@@ -13,11 +11,13 @@ import { getEntry } from '../../lib/progress';
 import { loadMock, mockStepsDone } from '../../lib/mock';
 import { useInterviewer } from '../../state/useInterviewer';
 import { PITCH_DRILL } from './PitchPage';
+import { useInterviewQuestions } from '../../state/useFirm';
+import { useSignedIn } from '../../state/useCards';
 
 export default function InterviewPage() {
   const { progress } = useProgress();
   const signedIn = useSignedIn();
-  const qs = interviewQuestions.filter((q) => signedIn || !q.firmOnly);
+  const qs = useInterviewQuestions();
   const rated = qs.filter((q) => ratingFor(progress, q.id) !== null).length;
   const ready = qs.filter((q) => (ratingFor(progress, q.id) ?? 0) >= 4).length;
   const cats = Object.keys(CATEGORY_LABELS) as QuestionCategory[];

@@ -1,5 +1,5 @@
 import { useProgress } from '../state/ProgressContext';
-import { useSignedIn } from '../state/useCards';
+import { useFirmPack } from '../state/useFirm';
 import { resourceGroups } from '../content';
 import { getEntry, setEntry } from '../lib/progress';
 import { Card, ProgressBar } from '../components/ui';
@@ -8,9 +8,10 @@ const KIND_ICON = { guide: '📄', video: '🎬', webinar: '🎥', article: '�
 
 export default function ResourcesPage() {
   const { progress, update } = useProgress();
-  const signedIn = useSignedIn();
+  const extra = useFirmPack().resources ?? [];
+  // Firm-only resources come from private content (after sign-in); each names the group it belongs in.
   const groups = resourceGroups
-    .map((g) => ({ ...g, items: g.items.filter((r) => signedIn || !r.firmOnly) }))
+    .map((g, i) => ({ ...g, items: [...extra.filter((r) => r.group === g.title || (!r.group && i === 0)), ...g.items] }))
     .filter((g) => g.items.length);
   const all = groups.flatMap((g) => g.items);
   const doneCount = all.filter((r) => getEntry(progress, 'resources', r.id)).length;

@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom';
 import { useMemo } from 'react';
 import { useProgress } from '../state/ProgressContext';
 import { buildPlan } from '../lib/planner';
-import { isoDate, prettyDate } from '../lib/dates';
+import { addDays, isoDate, prettyDate } from '../lib/dates';
+import { usePlanWindow } from '../state/useFirm';
 import { getEntry, liveEntries, setEntry, setSingle } from '../lib/progress';
 import { allModules, CURRENT_PHASE, planItems } from '../content';
 import { planDoneIds } from '../lib/academy';
 import type { DayStatus } from '../lib/types';
 import { Card, DeviceTag, PhaseNote } from '../components/ui';
 
-const PLAN_START = '2026-12-20';
 const STATUS_LABELS: Record<DayStatus, string> = {
   open: 'Planned',
   short: 'Short day',
@@ -23,17 +23,23 @@ export default function PlanPage() {
   const { progress, update } = useProgress();
   const today = isoDate();
   const done = useMemo(() => planDoneIds(progress, planItems, allModules), [progress]);
+  const win = usePlanWindow(today);
+  // Show the past week of days you've already marked, so earlier days don't vanish.
+  const marked = liveEntries(progress, 'plan').map(([d]) => d).sort()[0];
+  const start = marked && marked >= addDays(today, -7) ? marked : today;
   const plan = useMemo(
     () =>
       buildPlan({
         today,
-        start: PLAN_START,
+        start,
+        end: win.end,
+        focusDays: win.focusDays,
         items: planItems,
         done,
         statuses: Object.fromEntries(liveEntries(progress, 'plan')),
         dailyMinutes: progress.settings.v.dailyMinutes,
       }),
-    [progress, today, done],
+    [progress, today, done, start, win],
   );
 
   const setStatus = (date: string, s: DayStatus) => update((p) => setEntry(p, 'plan', date, s));
@@ -44,7 +50,7 @@ export default function PlanPage() {
 
   return (
     <div className="stack">
-      <h1>Study plan to the last study day</h1>
+      <h1>Study plan to {prettyDate(win.end)}</h1>
       <p className="muted">
         Mark a day <em>No time today</em>, <em>Traveling</em> or <em>Short day</em> and the rest of the plan rebalances. There are
         no streaks and nothing is lost when you skip a day.
@@ -85,7 +91,7 @@ export default function PlanPage() {
             <h2 className="card-title">
               {prettyDate(day.date)}
               {day.isToday && <span className="tag tag-today">Today</span>}
-              {day.isMockDay && <span className="tag tag-mock">{day.date === '2030-01-12' ? 'Final prep: role plays' : 'Mock interview day'}</span>}
+              {day.isMockDay && <span className="tag tag-mock">{day.date === win.focusDays[0] ? 'Final prep: role plays' : 'Mock interview day'}</span>}
             </h2>
             {!day.isPast && <span className="muted small">{day.capacity ? `~${day.capacity} min` : 'Off'}</span>}
           </div>

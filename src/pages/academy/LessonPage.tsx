@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useProgress } from '../../state/ProgressContext';
-import { useSignedIn } from '../../state/useCards';
+import { useFirmPack } from '../../state/useFirm';
 import { getEntry, setEntry } from '../../lib/progress';
 import { clearResume, markStepDone, setResume } from '../../lib/activity';
 import { lessonRoute, moduleLabel, modulePrefix, moduleRoute, moduleStatus } from '../../lib/academy';
@@ -9,6 +9,14 @@ import { Blocks, SourceList } from '../../components/Blocks';
 import { ProgressBar } from '../../components/ui';
 import { NotFound } from './ModulePage';
 import { useModuleParam } from './useModule';
+import type { LessonPage } from '../../content/types';
+
+function withFirmPages(pages: LessonPage[], extra?: { at: number; page: LessonPage }[]): LessonPage[] {
+  if (!extra?.length) return pages;
+  const out = [...pages];
+  for (const e of [...extra].sort((a, b) => a.at - b.at)) out.splice(Math.min(e.at, out.length), 0, e.page);
+  return out;
+}
 
 export default function LessonPage() {
   const m = useModuleParam();
@@ -16,9 +24,11 @@ export default function LessonPage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { progress, update } = useProgress();
-  const signedIn = useSignedIn();
+  const pack = useFirmPack();
   const lesson = m?.lessons.find((l) => l.id === lessonId);
-  const pages = lesson ? lesson.pages.filter((pg) => signedIn || !pg.firm) : [];
+  // Firm-specific pages and sources come from private content, after sign-in.
+  const pages = lesson ? withFirmPages(lesson.pages, pack.lessonPages?.[lesson.id]) : [];
+  const sources = lesson ? [...lesson.sources, ...(pack.sources?.[lesson.id] ?? [])] : [];
   const step = params.get('step');
   const done = params.get('done') === '1';
   const pageNum = Math.min(Math.max(0, Number(params.get('page')) || 0), Math.max(0, pages.length - 1));
@@ -94,7 +104,7 @@ export default function LessonPage() {
         <h2 className="card-title">{page.heading}</h2>
         <Blocks blocks={page.blocks} />
       </section>
-      {isLast && <SourceList sources={lesson.sources} />}
+      {isLast && <SourceList sources={sources} />}
       <div className="lesson-nav">
         <button className="btn btn-secondary" disabled={pageNum === 0} onClick={() => navigate(route(pageNum - 1), { replace: true })}>
           ← Back
