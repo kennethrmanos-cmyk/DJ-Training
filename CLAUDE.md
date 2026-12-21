@@ -53,6 +53,19 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - Personal answer outlines: `src/private/*.ts` export `privateItems` (keys `star:<questionId>`). Upload from Settings → Private interview content while signed in (runs on the laptop dev server, since `src/private/` isn't in the deployed build). `src/state/PrivateContent.tsx` loads them from Supabase after sign-in and clears the device cache on sign-out.
 - Ratings go in `interview`; typed answers in `notes['answer-<id>']`.
 
+## Learning path (Levels)
+- Levels 1–4 are `Module`s in `src/content/levels/lN.ts` (ids `lvN`, lessons `lvN-M`, questions `lvN-qM`, 8-question checkpoint), with `track: 'levelN'` and an `area`. They reuse the Academy pages under `/learn/...` (`moduleRoute`, `moduleLabel`, `moduleArea` in `src/lib/academy.ts`). `allModules` = Academy + Levels.
+- Level 5 = Interview Prep plus the final exam (`/learn/exam`, 25 questions, about half DeepJudge, `src/lib/mock.ts`, badge `badge-certified`).
+
+## Interview format (from the recruiter)
+- interview day is one-on-one with the future supervisor: role plays and specific technical questions, no hands-on skills test. Weight practice toward those.
+- Role plays: `src/content/interview/roleplays.ts` (branching nodes; each node has exactly one 10-point reply; tests check branches end). Scores in `quizzes` under the role play id, area interview. The interviewer's name comes from private content (`interviewer`), never public code.
+- Technical rapid-fire: `src/content/interview/rapidfire.ts` (30+ questions, six topics); round scores in `quizzes['rapid-fire']`, misses in `notes['rapid-missed']`.
+- Mock interview day (`/interview/mock`, `notes['mock-day']`): exam warm-up, three role plays (attorney, paralegal, manager), 15 rapid-fire, five timed questions always including `iq-tech-admin-gap`; readiness weighted toward interview and DeepJudge.
+- Pitch builder, 30-60-90 and questions to ask: generic scaffolding in `src/content/interview/prep.ts`; personal versions are private keys `pitch`, `plan-306090`, `ask-extra`, `interviewer` (in `src/private/prep.ts`).
+- `MOCK_DAYS` (the last three days) are focus days in the planner; their pinned items are role plays, rapid-fire and the tech-admin answer.
+- `content.test.ts` also fails on personal names (interviewers, employer, home town) in public content.
+
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).
 - Activities launched from a daily session get `?step=<id>`; call `markStepDone` when finished. Use `setResume` and `clearResume` for "Continue where you left off".
@@ -65,5 +78,5 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 2. ✅ DeepJudge Academy 1–5 (lessons, quizzes, explain-back, recaps) and the Resources page.
 3. ✅ Search Simulator and Academy 6–10.
 4. ✅ Ticket Desk (30+ tickets, at least 70% DeepJudge, 24-hour response standard), plus Interview Prep question bank, 60-second explainer and demo script.
-5. Levels 1, 3 and 4, 150+ flashcards, glossary, then role plays, pitch builder, 30-60-90, questions to ask, final exam and mock interview day.
+5. ✅ Learning path Levels 1–4, 160 flashcards, 13 role plays, 38 technical rapid-fire questions, pitch builder, 30-60-90, questions to ask, final exam, mock interview day; the last three days focus on role plays, rapid-fire and the tech-admin answer.
 6. Polish, accessibility, fact-check, README on adding content.

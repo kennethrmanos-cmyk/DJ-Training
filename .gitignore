@@ -10,3 +10,4 @@ Private_Brief_Claude_Code_Prompt.md
 
 # Personal interview content: uploaded to Supabase, never committed.
 src/private/
+*.tsbuildinfo

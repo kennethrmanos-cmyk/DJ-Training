@@ -1,7 +1,10 @@
 // Interview: Tuesday, interview day, 2026, 3:00 PM Eastern (EST = UTC-5).
 export const INTERVIEW_AT = Date.parse('2030-01-15T15:00:00-05:00');
 export const PLAN_END = '2030-01-14'; // last study day (the day before the interview)
-export const MOCK_DAYS = ['2030-01-13', '2030-01-14'];
+// The last three days before the interview are focus days: role plays, technical
+// rapid-fire and the tech-admin answer (focus day 1), then the mock interview (the last two days).
+// Their pinned items come first; only a little catch-up time is added.
+export const MOCK_DAYS = ['2030-01-12', '2030-01-13', '2030-01-14'];
 
 /** Local calendar date as YYYY-MM-DD. */
 export function isoDate(d: Date = new Date()): string {

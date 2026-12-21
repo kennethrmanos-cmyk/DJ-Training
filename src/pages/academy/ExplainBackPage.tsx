@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useProgress } from '../../state/ProgressContext';
 import { getEntry, setEntry } from '../../lib/progress';
-import { explainKeyFor } from '../../lib/academy';
+import { explainKeyFor, moduleLabel, moduleRoute } from '../../lib/academy';
 import { Inline } from '../../components/Blocks';
 import { NotFound } from './ModulePage';
 import { useModuleParam } from './useModule';
@@ -21,8 +21,8 @@ export default function ExplainBackPage() {
 
   return (
     <div className="stack">
-      <Link to={`/academy/${m.id}`} className="back">
-        ← Module {m.number}
+      <Link to={moduleRoute(m)} className="back">
+        ← {moduleLabel(m)}
       </Link>
       <h1 className="h-small">Explain it back</h1>
       <p className="question">{m.explainBack.prompt}</p>
@@ -63,8 +63,8 @@ export default function ExplainBackPage() {
             <button className="btn" onClick={save}>
               Save my answer
             </button>
-            <Link className="btn btn-secondary" to={`/academy/${m.id}`}>
-              Back to the module
+            <Link className="btn btn-secondary" to={moduleRoute(m)}>
+              Back to {moduleLabel(m)}
             </Link>
           </div>
         </>

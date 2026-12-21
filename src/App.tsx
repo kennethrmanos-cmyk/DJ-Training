@@ -30,6 +30,15 @@ import InterviewPage from './pages/interview/InterviewPage';
 import QuestionRoute from './pages/interview/QuestionDrill';
 import ExplainerDrill from './pages/interview/ExplainerDrill';
 import DemoScriptPage from './pages/interview/DemoScriptPage';
+import RolePlaysPage from './pages/interview/RolePlaysPage';
+import RolePlayRoute from './pages/interview/RolePlayPage';
+import RapidFirePage from './pages/interview/RapidFirePage';
+import PitchPage from './pages/interview/PitchPage';
+import Plan306090Page from './pages/interview/Plan306090Page';
+import AskPage from './pages/interview/AskPage';
+import MockDayPage, { MockQuestionsPage } from './pages/interview/MockDayPage';
+import LearnPage from './pages/learn/LearnPage';
+import ExamPage from './pages/learn/ExamPage';
 
 export default function App() {
   const { pathname } = useLocation();
@@ -91,6 +100,20 @@ export default function App() {
           <Route path="/interview/q/:id" element={<QuestionRoute />} />
           <Route path="/interview/explainer" element={<ExplainerDrill />} />
           <Route path="/interview/demo" element={<DemoScriptPage />} />
+          <Route path="/interview/roleplays" element={<RolePlaysPage />} />
+          <Route path="/interview/roleplay/:id" element={<RolePlayRoute />} />
+          <Route path="/interview/rapid" element={<RapidFirePage />} />
+          <Route path="/interview/pitch" element={<PitchPage />} />
+          <Route path="/interview/plan" element={<Plan306090Page />} />
+          <Route path="/interview/ask" element={<AskPage />} />
+          <Route path="/interview/mock" element={<MockDayPage />} />
+          <Route path="/interview/mock/questions" element={<MockQuestionsPage />} />
+          <Route path="/learn" element={<LearnPage />} />
+          <Route path="/learn/exam" element={<ExamPage />} />
+          <Route path="/learn/:moduleId" element={<ModulePage />} />
+          <Route path="/learn/:moduleId/quiz" element={<ModuleQuizPage />} />
+          <Route path="/learn/:moduleId/explain" element={<ExplainBackPage />} />
+          <Route path="/learn/:moduleId/:lessonId" element={<LessonPage />} />
           {NAV.filter((n) => n.phase > CURRENT_PHASE).map((n) => (
             <Route key={n.path} path={n.path} element={<ComingSoon item={n} />} />
           ))}

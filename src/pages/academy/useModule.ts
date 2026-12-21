@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
-import { academyModules } from '../../content';
+import { allModules } from '../../content';
 
 export function useModuleParam() {
   const { moduleId } = useParams();
-  return academyModules.find((m) => m.id === moduleId) ?? null;
+  return allModules.find((m) => m.id === moduleId) ?? null;
 }

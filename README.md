@@ -52,8 +52,11 @@ All content lives in `src/content/` as TypeScript data files. You don't need to 
 - **Resources:** `src/content/resources.ts`.
 - **Tickets:** `src/content/tickets/tickets.ts`. Each decision needs exactly one 10-point answer.
 - **Interview questions:** `src/content/interview/questions.ts` (generic only). Personal answers go in the git-ignored `src/private/` folder and are uploaded from Settings while signed in.
+- **Learning path levels:** `src/content/levels/l1.ts`…`l4.ts` use the same module format as the Academy (ids `lv1`, lessons `lv1-1`…, questions `lv1-q1`…), with `track: 'levelN'` and an `area`.
+- **Role plays:** `src/content/interview/roleplays.ts`. Each line the character says is a node with replies `[text, points, feedback, next node or null]`; exactly one reply per node is worth 10.
+- **Technical rapid-fire:** `src/content/interview/rapidfire.ts` (question, short model answer, key words).
+- **Pitch, 30-60-90 and questions to ask:** generic templates in `src/content/interview/prep.ts`; personal versions in `src/private/`.
 - **Search Simulator:** documents in `src/content/simulator/docs.ts` (all fictional), challenges and "Fix my search" puzzles in `src/content/simulator/challenges.ts`. Give each challenge a model `solution`; the tests check it finds the answer.
 
-`npm test` checks the content: unique ids, 5 valid quiz questions per module, sources on every lesson, and no firm names in public text.
+`npm test` checks the content: unique ids, valid quiz questions, sources on every lesson, role-play branches that end, and no firm or personal names in public text.
 
-Later phases add lessons, tickets, interview questions and simulator documents in the same way, and this section will grow to cover them.

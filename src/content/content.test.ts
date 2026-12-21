@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { academyModules, flashcards, planItems, resourceGroups } from '.';
+import { allModules as academyModules, flashcards, planItems, resourceGroups } from '.';
 import type { Block } from './types';
 
 const FIRM = /\b(Firm|Firm|Partner|HQ)\b/;
+// Personal details (interviewers, current employer, home town) belong in src/private/ only.
+// The word list itself is private (src/private/terms.ts), so this check runs on the laptop
+// before each commit; in the public CI build it matches nothing.
+const privateTerms = Object.values(import.meta.glob<{ personalTerms?: string[] }>('../private/terms.ts', { eager: true })).flatMap((m) => m.personalTerms ?? []);
+const PERSONAL = privateTerms.length ? new RegExp(`\\b(${privateTerms.join('|')})\\b`) : /(?!)/;
 
 function blockText(b: Block): string {
   switch (b.type) {
@@ -25,7 +30,7 @@ describe('academy content', () => {
 
   it('gives every module 5 valid quiz questions, an explain-back and a recap', () => {
     for (const m of academyModules) {
-      expect(m.quiz, m.id).toHaveLength(5);
+      expect(m.quiz.length, m.id).toBe(m.track === 'academy' ? 5 : 8);
       for (const q of m.quiz) {
         expect(q.options.length, q.id).toBeGreaterThanOrEqual(3);
         expect(q.answer, q.id).toBeGreaterThanOrEqual(0);
@@ -99,5 +104,81 @@ describe('ticket and interview content', () => {
   it('drills never name the interview firm', async () => {
     const { explainer, demoScript } = await import('./interview/drills');
     expect(JSON.stringify({ explainer, demoScript })).not.toMatch(FIRM);
+  });
+});
+
+describe('phase 5 content', () => {
+  it('has 150+ flashcards with unique ids and no personal details', () => {
+    expect(flashcards.length).toBeGreaterThanOrEqual(150);
+    expect(new Set(flashcards.map((c) => c.id)).size).toBe(flashcards.length);
+    expect(new Set(flashcards.map((c) => c.term.toLowerCase())).size).toBe(flashcards.length);
+    for (const c of flashcards) expect(c.id.startsWith(c.deck === 'deepjudge' ? 'dj-' : `${c.deck}-`), c.id).toBe(true);
+    expect(JSON.stringify(flashcards)).not.toMatch(PERSONAL);
+  });
+
+  it('has Levels 1-4 with lessons, an 80% checkpoint quiz and a recap', async () => {
+    const { levelModules } = await import('./levels');
+    expect(levelModules.map((m) => m.number)).toEqual([1, 2, 3, 4]);
+    for (const m of levelModules) {
+      expect(m.lessons.length, m.id).toBeGreaterThanOrEqual(4);
+      expect(m.quiz.length, m.id).toBeGreaterThanOrEqual(5);
+      expect(m.area, m.id).toBeDefined();
+    }
+    expect(JSON.stringify(levelModules)).not.toMatch(PERSONAL);
+  });
+
+  it('has 10+ role plays: valid branches, one best reply per line, a reachable ending', async () => {
+    const { rolePlays } = await import('./interview/roleplays');
+    const { tickets } = await import('./tickets/tickets');
+    const { bestPath } = await import('../lib/roleplay');
+    expect(rolePlays.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(rolePlays.map((r) => r.id)).size).toBe(rolePlays.length);
+    for (const c of ['attorney', 'paralegal', 'manager']) expect(rolePlays.some((r) => r.character === c), c).toBe(true);
+    expect(rolePlays.filter((r) => r.ticketId).length).toBeGreaterThanOrEqual(5);
+    for (const r of rolePlays) {
+      const ids = new Set(r.nodes.map((n) => n.id));
+      expect(ids.has(r.start), r.id).toBe(true);
+      if (r.ticketId) expect(tickets.some((t) => t.id === r.ticketId), r.id).toBe(true);
+      for (const n of r.nodes) {
+        expect(n.choices.filter((c) => c[1] === 10).length, `${r.id}/${n.id}`).toBe(1);
+        for (const c of n.choices) if (c[3]) expect(ids.has(c[3]), `${r.id}/${n.id} → ${c[3]}`).toBe(true);
+      }
+      // Following the best replies ends the conversation.
+      const path = bestPath(r);
+      const last = r.nodes.find((n) => n.id === path[path.length - 1])!;
+      expect(last.choices.find((c) => c[1] === 10)![3], r.id).toBeNull();
+    }
+    expect(JSON.stringify(rolePlays)).not.toMatch(FIRM);
+    expect(JSON.stringify(rolePlays)).not.toMatch(PERSONAL);
+  });
+
+  it('has 30+ rapid-fire questions across every topic', async () => {
+    const { rapidFire } = await import('./interview/rapidfire');
+    const { RAPID_TOPICS } = await import('./interview/types');
+    expect(rapidFire.length).toBeGreaterThanOrEqual(30);
+    expect(new Set(rapidFire.map((q) => q.id)).size).toBe(rapidFire.length);
+    for (const t of Object.keys(RAPID_TOPICS)) expect(rapidFire.filter((q) => q.topic === t).length, t).toBeGreaterThanOrEqual(4);
+    expect(JSON.stringify(rapidFire)).not.toMatch(FIRM);
+    expect(JSON.stringify(rapidFire)).not.toMatch(PERSONAL);
+  });
+
+  it('pitch, 30-60-90 and questions-to-ask templates stay generic', async () => {
+    const prep = await import('./interview/prep');
+    const text = JSON.stringify(prep);
+    expect(text).not.toMatch(FIRM);
+    expect(text).not.toMatch(PERSONAL);
+  });
+
+  it('the last three study days focus on role plays, rapid-fire and the tech-admin answer', () => {
+    for (const d of ['2030-01-12', '2030-01-13', '2030-01-14']) {
+      const day = planItems.filter((i) => i.fixedDate === d);
+      expect(day.length, d).toBeGreaterThan(0);
+      expect(day.every((i) => i.area === 'interview'), d).toBe(true);
+    }
+    const final = planItems.filter((i) => i.fixedDate).map((i) => i.route).join(' ');
+    expect(final).toContain('/interview/roleplays');
+    expect(final).toContain('/interview/rapid');
+    expect(final).toContain('iq-tech-admin-gap');
+    for (const i of planItems) expect(i.title, i.id).not.toMatch(PERSONAL);
   });
 });

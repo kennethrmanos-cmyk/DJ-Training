@@ -8,7 +8,14 @@ import { PASS_MARK } from './scoring';
 export const quizIdFor = (m: Module) => `quiz-${m.id}`;
 export const badgeFor = (m: Module) => `badge-${m.id}`;
 export const explainKeyFor = (m: Module) => `explain-${m.id}`;
-export const lessonRoute = (m: Module, lessonId: string) => `/academy/${m.id}/${lessonId}`;
+/** Academy modules live under /academy, Learning path levels under /learn. */
+export const moduleBase = (m: Module) => (m.track === 'academy' ? '/academy' : '/learn');
+export const moduleRoute = (m: Module) => `${moduleBase(m)}/${m.id}`;
+export const lessonRoute = (m: Module, lessonId: string) => `${moduleRoute(m)}/${lessonId}`;
+export const moduleLabel = (m: Module) => (m.track === 'academy' ? `Module ${m.number}` : `Level ${m.number}`);
+export const moduleArea = (m: Module) => m.area ?? 'deepjudge';
+/** Short prefix for session and resume titles. */
+export const modulePrefix = (m: Module) => (m.track === 'academy' ? `Academy ${m.number}` : `Level ${m.number}`);
 
 export interface ModuleStatus {
   lessonsDone: number;
@@ -42,7 +49,7 @@ export function nextLessonRefs(p: Progress, modules: Module[], count: number): A
     for (const l of m.lessons) {
       if (out.length >= count) return out;
       if (getEntry(p, 'lessons', l.id) !== true) {
-        out.push({ title: `Academy ${m.number}: ${l.title}`, route: lessonRoute(m, l.id), minutes: l.minutes, area: 'deepjudge' });
+        out.push({ title: `${modulePrefix(m)}: ${l.title}`, route: lessonRoute(m, l.id), minutes: l.minutes, area: moduleArea(m) });
       }
     }
   }

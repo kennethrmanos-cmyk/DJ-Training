@@ -4,7 +4,7 @@ import { useProgress } from '../../state/ProgressContext';
 import { useSignedIn } from '../../state/useCards';
 import { getEntry, setEntry } from '../../lib/progress';
 import { clearResume, markStepDone, setResume } from '../../lib/activity';
-import { lessonRoute, moduleStatus } from '../../lib/academy';
+import { lessonRoute, moduleLabel, modulePrefix, moduleRoute, moduleStatus } from '../../lib/academy';
 import { Blocks, SourceList } from '../../components/Blocks';
 import { ProgressBar } from '../../components/ui';
 import { NotFound } from './ModulePage';
@@ -28,7 +28,7 @@ export default function LessonPage() {
   // Remember exactly where you are, so "Continue where you left off" brings you back to this page.
   useEffect(() => {
     if (!m || !lesson || done) return;
-    update((p) => setResume(p, route(pageNum), `Academy ${m.number}: ${lesson.title} (page ${pageNum + 1} of ${pages.length})`));
+    update((p) => setResume(p, route(pageNum), `${modulePrefix(m)}: ${lesson.title} (page ${pageNum + 1} of ${pages.length})`));
   }, [m?.id, lesson?.id, pageNum, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!m || !lesson) return <NotFound />;
@@ -51,7 +51,7 @@ export default function LessonPage() {
       <div className="stack">
         <h1>Lesson complete ✓</h1>
         <p>
-          <strong>{lesson.title}</strong>. Module {m.number}: {s.lessonsDone} of {s.lessonsTotal} lessons read.
+          <strong>{lesson.title}</strong>. {moduleLabel(m)}: {s.lessonsDone} of {s.lessonsTotal} lessons read.
         </p>
         <div className="row">
           {nextLesson ? (
@@ -59,12 +59,12 @@ export default function LessonPage() {
               Next lesson: {nextLesson.title}
             </Link>
           ) : (
-            <Link className="btn" to={`/academy/${m.id}/quiz`}>
-              Take the module quiz
+            <Link className="btn" to={`${moduleRoute(m)}/quiz`}>
+              {m.track === 'academy' ? 'Take the module quiz' : 'Take the checkpoint quiz'}
             </Link>
           )}
-          <Link className="btn btn-secondary" to={step ? '/' : `/academy/${m.id}`}>
-            {step ? 'Back to today’s session' : 'Module overview'}
+          <Link className="btn btn-secondary" to={step ? '/' : moduleRoute(m)}>
+            {step ? 'Back to today’s session' : `${moduleLabel(m)} overview`}
           </Link>
         </div>
       </div>
@@ -77,8 +77,8 @@ export default function LessonPage() {
 
   return (
     <article className="stack lesson">
-      <Link to={`/academy/${m.id}`} className="back">
-        ← Module {m.number}: {m.title}
+      <Link to={moduleRoute(m)} className="back">
+        ← {moduleLabel(m)}: {m.title}
       </Link>
       <div>
         <h1 className="h-small">{lesson.title}</h1>

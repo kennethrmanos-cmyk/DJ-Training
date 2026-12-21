@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useMemo, useState } from 'react';
 import { useProgress } from '../../state/ProgressContext';
-import { badgeFor, moduleQuestions, quizIdFor } from '../../lib/academy';
+import { badgeFor, moduleArea, moduleLabel, moduleQuestions, moduleRoute, quizIdFor } from '../../lib/academy';
 import { recordQuiz, type QuizResult } from '../../lib/scoring';
 import { markStepDone } from '../../lib/activity';
 import QuizRunner from '../../components/QuizRunner';
@@ -24,7 +24,7 @@ export default function ModuleQuizPage() {
     setResult(r);
     update((p) =>
       markStepDone(
-        recordQuiz(p, quizIdFor(m!), 'deepjudge', r, questions.map((q) => q.id), { checkpointBadge: badgeFor(m!) }),
+        recordQuiz(p, quizIdFor(m!), moduleArea(m!), r, questions.map((q) => q.id), { checkpointBadge: badgeFor(m!) }),
         params.get('step'),
       ),
     );
@@ -40,7 +40,7 @@ export default function ModuleQuizPage() {
         <ProgressBar value={result.pct} label="Score" />
         <p>
           {result.passed
-            ? `Passed! You earned the Module ${m.number} badge, and the recap is unlocked.`
+            ? `Passed! You earned the ${moduleLabel(m)} badge, and the recap is unlocked.`
             : 'Not quite 80% yet. Missed questions will come back in later quizzes; retake whenever you like.'}
         </p>
         {missed.length > 0 && (
@@ -60,8 +60,8 @@ export default function ModuleQuizPage() {
           </section>
         )}
         <div className="row">
-          <Link className="btn" to={`/academy/${m.id}`}>
-            Module overview
+          <Link className="btn" to={moduleRoute(m)}>
+            {moduleLabel(m)} overview
           </Link>
           <button
             className="btn btn-secondary"
@@ -77,5 +77,5 @@ export default function ModuleQuizPage() {
     );
   }
 
-  return <QuizRunner key={round} title={`Module ${m.number} quiz`} questions={questions} onFinish={finish} />;
+  return <QuizRunner key={round} title={m.track === 'academy' ? `Module ${m.number} quiz` : `Level ${m.number} checkpoint`} questions={questions} onFinish={finish} />;
 }

@@ -103,9 +103,12 @@ export interface QuizQuestion {
 }
 
 export interface Module {
-  /** e.g. "dj1". */
+  /** e.g. "dj1" (Academy) or "lv1" (Learning path level). */
   id: string;
+  /** 'academy' for DeepJudge Academy modules; 'level1'…'level4' for the Learning path. */
   track: string;
+  /** Skill area its quiz counts toward. Defaults to DeepJudge. */
+  area?: Area;
   number: number;
   title: string;
   summary: string;

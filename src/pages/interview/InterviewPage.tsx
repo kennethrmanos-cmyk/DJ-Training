@@ -6,6 +6,13 @@ import { useProgress } from '../../state/ProgressContext';
 import { useSignedIn } from '../../state/useCards';
 import { ratingFor } from '../../lib/interview';
 import { Card, DeviceTag, ProgressBar } from '../../components/ui';
+import { rolePlays } from '../../content/interview/roleplays';
+import { rapidFire } from '../../content/interview/rapidfire';
+import { rolePlayBest, RAPID_QUIZ } from '../../lib/roleplay';
+import { getEntry } from '../../lib/progress';
+import { loadMock, mockStepsDone } from '../../lib/mock';
+import { useInterviewer } from '../../state/useInterviewer';
+import { PITCH_DRILL } from './PitchPage';
 
 export default function InterviewPage() {
   const { progress } = useProgress();
@@ -14,6 +21,11 @@ export default function InterviewPage() {
   const rated = qs.filter((q) => ratingFor(progress, q.id) !== null).length;
   const ready = qs.filter((q) => (ratingFor(progress, q.id) ?? 0) >= 4).length;
   const cats = Object.keys(CATEGORY_LABELS) as QuestionCategory[];
+  const who = useInterviewer();
+  const rpPlayed = rolePlays.filter((r) => rolePlayBest(progress, r.id) !== null).length;
+  const rapid = getEntry(progress, 'quizzes', RAPID_QUIZ);
+  const mock = loadMock(progress);
+  const mockDone = mock ? mockStepsDone(mock).all : false;
   const stars = (id: string) => {
     const r = ratingFor(progress, id);
     return r === null ? null : <span className={`tag ${r >= 4 ? 'tag-done' : ''}`}>{'★'.repeat(r)}</span>;
@@ -27,6 +39,49 @@ export default function InterviewPage() {
           Signed out, each question shows why they ask it, a tip and a generic outline. Sign in to see your own answer outlines.
         </p>
       )}
+      <Card title="The interview format">
+        <p className="small">
+          A one-on-one with {who === 'The interviewer' ? 'your future supervisor' : who}: expect <strong>role plays</strong> and{' '}
+          <strong>specific technical questions</strong>, no hands-on skills test. Practice those most.
+        </p>
+      </Card>
+
+      <Card title="Practice like the real thing">
+        <ul className="plain">
+          <li>
+            <Link to="/interview/roleplays">🎭 Role plays</Link> <span className="small muted">({rpPlayed}/{rolePlays.length} played)</span>
+            <div className="small muted">{who} plays a frustrated attorney, a confused paralegal or a manager.</div>
+          </li>
+          <li>
+            <Link to="/interview/rapid">⚡ Technical rapid-fire</Link>{' '}
+            <span className="small muted">({rapidFire.length} questions{rapid ? `, best ${Math.round(rapid.best * 100)}%` : ''})</span>
+            <div className="small muted">DeepJudge, iManage security, SSO/Entra, indexing, CoCounsel, ticketing. Answer out loud.</div>
+          </li>
+          <li>
+            <Link to="/interview/q/iq-tech-admin-gap">🎯 “You don’t do much tech admin today”</Link> {stars('iq-tech-admin-gap')}
+            <div className="small muted">The concern to answer head-on. Practice it until it’s a 5.</div>
+          </li>
+          <li>
+            <Link to="/interview/mock">🏁 Mock interview day</Link>{' '}
+            {mock && <span className="small muted">({mockDone ? 'complete' : 'in progress'})</span>}
+          </li>
+        </ul>
+      </Card>
+
+      <Card title="Your story">
+        <ul className="plain">
+          <li>
+            <Link to="/interview/pitch">“Why this role” pitch builder</Link> {stars(PITCH_DRILL)}
+          </li>
+          <li>
+            <Link to="/interview/plan">30-60-90 day plan</Link>
+          </li>
+          <li>
+            <Link to="/interview/ask">Questions to ask</Link>
+          </li>
+        </ul>
+      </Card>
+
       <Card title="Drills">
         <ul className="plain">
           <li>

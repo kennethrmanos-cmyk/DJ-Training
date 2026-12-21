@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useProgress } from '../state/ProgressContext';
 import { useVisibleCards } from '../state/useCards';
-import { academyModules, decks } from '../content';
+import { allModules, decks } from '../content';
 import { buildFlashQuiz } from '../lib/flashQuiz';
 import { questionBank } from '../lib/academy';
 import { AREA_LABELS, dueReviewIds, recordQuiz, type QuizResult } from '../lib/scoring';
@@ -13,7 +13,7 @@ import { ProgressBar } from '../components/ui';
 import { Inline } from '../components/Blocks';
 
 const AREAS: Area[] = ['deepjudge', 'legal', 'tech', 'support'];
-const BANK = questionBank(academyModules);
+const BANK = questionBank(allModules);
 
 export default function QuizPage() {
   const [params] = useSearchParams();

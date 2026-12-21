@@ -398,3 +398,19 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; backgro
 .rating { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .rating button { min-width: var(--tap); min-height: var(--tap); border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; color: var(--navy); }
 .rating button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+/* ---------- Phase 5: role plays, rapid-fire, mock day ---------- */
+.rp-line { border-left: 4px solid var(--navy-2); }
+.rp-turn { border-top: 1px solid var(--border); padding: 0.6rem 0; }
+.rp-turn:first-of-type { border-top: 0; }
+.rp-them { font-style: italic; margin: 0 0 0.3rem; }
+.rp-you { margin: 0 0 0.3rem; font-weight: 600; }
+ul.mock-steps, ul.mock-steps ul { list-style: none; padding-left: 0; }
+.mock-steps > li { padding: 0.45rem 0; border-bottom: 1px solid var(--border); }
+.mock-steps > li:last-child { border-bottom: 0; }
+.mock-steps .mock-check { display: inline-block; width: 1.4rem; font-weight: 700; color: var(--good); }
+.mock-steps .sub { margin: 0.3rem 0 0 1.4rem; }
+.mock-steps .sub li { padding: 0.15rem 0; }
+.mock-steps .tag { margin-left: 0.4rem; }
+.big-number { font-size: 2.4rem; font-weight: 800; color: var(--navy); margin: 0.2rem 0 0.6rem; }
+.warn-text { color: var(--bad); font-weight: 600; }

@@ -1,6 +1,9 @@
 import type { Progress } from '../lib/types';
 import type { SessionSources } from '../lib/session';
-import { academyModules } from '../content';
+import { academyModules, levelModules } from '../content';
+import { rolePlays } from '../content/interview/roleplays';
+import { nextRolePlayRef, rolePlayBest } from '../lib/roleplay';
+import { ratingFor } from '../lib/interview';
 import { nextLessonRefs } from '../lib/academy';
 import { nextSimRef } from '../lib/simProgress';
 import { challenges, fixPuzzles } from '../content/simulator/challenges';
@@ -13,10 +16,21 @@ import { interviewQuestions } from '../content/interview/questions';
 // are next.
 export function sessionSources(p: Progress): SessionSources {
   return {
-    nextLessons: (count) => nextLessonRefs(p, academyModules, count),
+    // DeepJudge Academy first; a deep dive's last lesson slot goes to the next Level lesson.
+    nextLessons: (count) => {
+      const levels = count >= 3 ? nextLessonRefs(p, levelModules, 1) : [];
+      const academy = nextLessonRefs(p, academyModules, count - levels.length);
+      const out = [...academy, ...levels];
+      return out.length < count ? [...out, ...nextLessonRefs(p, levelModules, count).filter((r) => !out.some((o) => o.route === r.route))].slice(0, count) : out;
+    },
     nextTicket: () => nextTicketRef(p, tickets),
     shift: () => shiftRef(),
-    nextInterviewDrill: () => nextDrillRef(p, interviewQuestions),
+    // Role plays are a big part of the real interview: keep them at least half of drills.
+    nextInterviewDrill: () => {
+      const played = rolePlays.filter((r) => rolePlayBest(p, r.id) !== null).length;
+      const rated = interviewQuestions.filter((q) => ratingFor(p, q.id) !== null).length;
+      return played <= rated ? nextRolePlayRef(p, rolePlays) : nextDrillRef(p, interviewQuestions);
+    },
     nextSimulator: () => nextSimRef(p, challenges, fixPuzzles),
   };
 }

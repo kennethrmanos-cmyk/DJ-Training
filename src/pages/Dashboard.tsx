@@ -9,17 +9,17 @@ import { BUDGETS, buildSession } from '../lib/session';
 import { buildPlan } from '../lib/planner';
 import { liveEntries, setSingle } from '../lib/progress';
 import { withStep } from '../lib/activity';
-import { academyModules, CURRENT_PHASE, planItems, tracks } from '../content';
+import { allModules, CURRENT_PHASE, planItems, tracks } from '../content';
 import { planDoneIds } from '../lib/academy';
 import type { Area, TimeBudget } from '../lib/types';
 import { Card, DeviceTag, PhaseNote, ProgressBar } from '../components/ui';
 
 const PRACTICE_FOR: Record<Area, { route: string; label: string }> = {
   deepjudge: { route: '/academy', label: 'Continue the DeepJudge Academy' },
-  support: { route: '/cards/study?deck=support&n=10', label: 'Study IT support & ticketing flashcards' },
-  tech: { route: '/cards/study?deck=tech&n=10', label: 'Study law firm tech flashcards' },
-  legal: { route: '/cards/study?deck=legal&n=10', label: 'Study legal & insurance flashcards' },
-  interview: { route: '/quiz?area=deepjudge&n=5', label: 'Take a DeepJudge quiz (interview prep arrives in Phase 4)' },
+  support: { route: '/tickets', label: 'Work a few Ticket Desk tickets' },
+  tech: { route: '/learn/lv2', label: 'Level 2: the tech stack (iManage, Entra, AI literacy)' },
+  legal: { route: '/learn/lv1', label: 'Level 1: insurance defense foundations' },
+  interview: { route: '/interview/roleplays', label: 'Practice a role play' },
 };
 
 export default function Dashboard() {
@@ -42,7 +42,7 @@ export default function Dashboard() {
   const resume = progress.resume.v;
 
   const plan = useMemo(() => {
-    const done = planDoneIds(progress, planItems, academyModules);
+    const done = planDoneIds(progress, planItems, allModules);
     const statuses = Object.fromEntries(liveEntries(progress, 'plan'));
     return buildPlan({ today, items: planItems, done, statuses, dailyMinutes: progress.settings.v.dailyMinutes });
   }, [progress, today]);
@@ -192,9 +192,17 @@ export default function Dashboard() {
               <li key={t.id}>
                 <div className="track-head">
                   <span>{t.title}</span>
-                  {total ? <span className="muted small">{done}/{total} lessons</span> : <PhaseNote phase={t.phase} />}
+                  {total ? (
+                    <span className="muted small">{done}/{total} lessons</span>
+                  ) : t.phase > CURRENT_PHASE ? (
+                    <PhaseNote phase={t.phase} />
+                  ) : (
+                    <Link to="/learn" className="small">
+                      Exam and interview prep
+                    </Link>
+                  )}
                 </div>
-                <ProgressBar value={total ? done / total : 0} label={t.title} />
+                <ProgressBar value={total ? done / total : t.id === 'level5' ? (liveEntries(progress, 'quizzes').find(([id]) => id === 'final-exam')?.[1].best ?? 0) : 0} label={t.title} />
               </li>
             );
           })}

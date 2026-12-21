@@ -4,7 +4,7 @@ import { useProgress } from '../state/ProgressContext';
 import { buildPlan } from '../lib/planner';
 import { isoDate, prettyDate } from '../lib/dates';
 import { getEntry, liveEntries, setEntry, setSingle } from '../lib/progress';
-import { academyModules, CURRENT_PHASE, planItems } from '../content';
+import { allModules, CURRENT_PHASE, planItems } from '../content';
 import { planDoneIds } from '../lib/academy';
 import type { DayStatus } from '../lib/types';
 import { Card, DeviceTag, PhaseNote } from '../components/ui';
@@ -22,7 +22,7 @@ const MINUTE_OPTIONS = [20, 30, 45, 60, 90];
 export default function PlanPage() {
   const { progress, update } = useProgress();
   const today = isoDate();
-  const done = useMemo(() => planDoneIds(progress, planItems, academyModules), [progress]);
+  const done = useMemo(() => planDoneIds(progress, planItems, allModules), [progress]);
   const plan = useMemo(
     () =>
       buildPlan({
@@ -59,7 +59,7 @@ export default function PlanPage() {
           ))}
         </div>
         <p className="muted small">
-          Work left: ~{plan.minutesNeeded} min · Time left in the plan: ~{plan.minutesAvailable} min (plus the two mock interview days)
+          Work left: ~{plan.minutesNeeded} min · Time left in the plan: ~{plan.minutesAvailable} min (plus the three final focus days)
         </p>
       </Card>
 
@@ -85,7 +85,7 @@ export default function PlanPage() {
             <h2 className="card-title">
               {prettyDate(day.date)}
               {day.isToday && <span className="tag tag-today">Today</span>}
-              {day.isMockDay && <span className="tag tag-mock">Mock interview day</span>}
+              {day.isMockDay && <span className="tag tag-mock">{day.date === '2030-01-12' ? 'Final prep: role plays' : 'Mock interview day'}</span>}
             </h2>
             {!day.isPast && <span className="muted small">{day.capacity ? `~${day.capacity} min` : 'Off'}</span>}
           </div>
