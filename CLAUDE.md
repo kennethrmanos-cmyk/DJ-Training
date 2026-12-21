@@ -38,6 +38,12 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - **DeepJudge's public user guide (deepjudge.ai/test-guide-pages/*) went offline in Dec 2026.** Guide facts come from the brief's summary plus search-engine snippets; newer facts come from deepjudge.ai/product, /security, /learn, news pages and Thomson Reuters help pages. CoCounsel has two documented flows (older Attach dropdown, newer "Refine in DeepJudge", up to 200 docs); teach both and mark "confirm".
 - `src/content/content.test.ts` fails if any public text names the firm outside `firm`-marked pages, blocks or sources. Keep it passing.
 
+## Search Simulator
+- Content: `src/content/simulator/` (`docs.ts` fictional library and "View as" users, `challenges.ts` challenges and "Fix my search" puzzles). Engine: `src/lib/simSearch.ts` (synonym-based "semantic" matching, + - "quotes", Boolean Mode, pre-sets, filters, dates, duplicates, permissions, share links).
+- `src/lib/simSearch.test.ts` runs every challenge's model route and every puzzle's broken/fixed search: when you add or edit one, keep it passing.
+- Results are stored in `quizzes` as `sim-<id>` and `fix-<id>` (area deepjudge); passing all challenges earns `badge-search-pro`.
+- Always label the simulator a practice mock-up; never name the interview firm in simulator content.
+
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).
 - Activities launched from a daily session get `?step=<id>`; call `markStepDone` when finished. Use `setResume` and `clearResume` for "Continue where you left off".
@@ -48,7 +54,7 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 ## Build phases
 1. ✅ Foundation: dashboard, XP/ranks, pacing picker, study plan, starter flashcards, quiz, glossary, sync, Pages deploy, tests.
 2. ✅ DeepJudge Academy 1–5 (lessons, quizzes, explain-back, recaps) and the Resources page.
-3. Search Simulator and Academy 6–10.
+3. ✅ Search Simulator and Academy 6–10.
 4. Ticket Desk (30+ tickets, at least 70% DeepJudge, 24-hour response standard), plus Interview Prep question bank, 60-second explainer and demo script.
 5. Levels 1, 3 and 4, 150+ flashcards, glossary, then role plays, pitch builder, 30-60-90, questions to ask, final exam and mock interview day.
 6. Polish, accessibility, fact-check, README on adding content.

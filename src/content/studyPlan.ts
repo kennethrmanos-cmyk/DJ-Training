@@ -10,7 +10,7 @@ export const planItems: PlanItem[] = [
   { id: 'p-dj-3', title: 'Academy 3: Searching like a pro', area: 'deepjudge', minutes: 20, priority: 1, device: 'phone', route: '/academy/dj3', phase: 2, moduleIds: ['dj3'] },
   { id: 'p-dj-4', title: 'Academy 4: Filters', area: 'deepjudge', minutes: 20, priority: 1, device: 'phone', route: '/academy/dj4', phase: 2, moduleIds: ['dj4'] },
   { id: 'p-dj-5', title: 'Academy 5: Reading results', area: 'deepjudge', minutes: 15, priority: 2, device: 'phone', route: '/academy/dj5', phase: 2, moduleIds: ['dj5'] },
-  { id: 'p-sim-1', title: 'Search Simulator: challenges and "Fix my search"', area: 'deepjudge', minutes: 30, priority: 1, device: 'laptop', route: '/simulator', phase: 3 },
+  { id: 'p-sim-1', title: 'Search Simulator: challenges and "Fix my search"', area: 'deepjudge', minutes: 30, priority: 1, device: 'laptop', route: '/simulator', phase: 3, badgeId: 'badge-search-pro' },
   { id: 'p-dj-8', title: 'Academy 8: Security and permissions', area: 'deepjudge', minutes: 15, priority: 1, device: 'phone', route: '/academy/dj8', phase: 3, moduleIds: ['dj8'] },
   { id: 'p-dj-6', title: 'Academy 6: Workflows, the Assistant and Agent Skills', area: 'deepjudge', minutes: 20, priority: 2, device: 'phone', route: '/academy/dj6', phase: 3, moduleIds: ['dj6'] },
   { id: 'p-dj-7', title: 'Academy 7: DeepJudge inside CoCounsel Legal', area: 'deepjudge', minutes: 10, priority: 2, device: 'phone', route: '/academy/dj7', phase: 3, moduleIds: ['dj7'] },

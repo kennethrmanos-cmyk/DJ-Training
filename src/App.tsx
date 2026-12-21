@@ -19,6 +19,10 @@ import LessonPage from './pages/academy/LessonPage';
 import ModuleQuizPage from './pages/academy/ModuleQuizPage';
 import ExplainBackPage from './pages/academy/ExplainBackPage';
 import ResourcesPage from './pages/ResourcesPage';
+import SimulatorPage from './pages/simulator/SimulatorPage';
+import SimSearchPage from './pages/simulator/SimSearchPage';
+import ChallengeRoute from './pages/simulator/ChallengePage';
+import FixPuzzleRoute from './pages/simulator/FixPuzzlePage';
 
 export default function App() {
   const { pathname } = useLocation();
@@ -69,6 +73,10 @@ export default function App() {
           <Route path="/academy/:moduleId/explain" element={<ExplainBackPage />} />
           <Route path="/academy/:moduleId/:lessonId" element={<LessonPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/simulator" element={<SimulatorPage />} />
+          <Route path="/simulator/search" element={<SimSearchPage />} />
+          <Route path="/simulator/challenge/:id" element={<ChallengeRoute />} />
+          <Route path="/simulator/fix/:id" element={<FixPuzzleRoute />} />
           {NAV.filter((n) => n.phase > CURRENT_PHASE).map((n) => (
             <Route key={n.path} path={n.path} element={<ComingSoon item={n} />} />
           ))}

@@ -72,3 +72,11 @@ describe('privacy: nothing public names the interview firm', () => {
     for (const g of resourceGroups) for (const r of g.items) if (!r.firmOnly) expect(`${r.title} ${r.why}`, r.id).not.toMatch(FIRM);
   });
 });
+
+describe('simulator content', () => {
+  it('is fictional and never names the interview firm', async () => {
+    const { simDocs, simUsers, matters } = await import('./simulator/docs');
+    const { challenges, fixPuzzles } = await import('./simulator/challenges');
+    expect(JSON.stringify({ simDocs, simUsers, matters, challenges, fixPuzzles })).not.toMatch(FIRM);
+  });
+});

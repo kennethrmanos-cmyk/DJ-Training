@@ -55,6 +55,7 @@ export function planDoneIds(p: Progress, items: PlanItem[], modules: Module[]): 
   const complete = new Set(modules.filter((m) => moduleStatus(p, m).complete).map((m) => m.id));
   for (const item of items) {
     if (item.moduleIds?.length && item.moduleIds.every((id) => complete.has(id))) done.add(item.id);
+    if (item.badgeId && getEntry(p, 'badges', item.badgeId)) done.add(item.id);
   }
   return done;
 }

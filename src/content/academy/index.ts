@@ -4,15 +4,14 @@ import { m2 } from './m2';
 import { m3 } from './m3';
 import { m4 } from './m4';
 import { m5 } from './m5';
+import { m6 } from './m6';
+import { m7 } from './m7';
+import { m8 } from './m8';
+import { m9 } from './m9';
+import { m10 } from './m10';
 
 /** DeepJudge Academy modules, in order. Add new modules here. */
-export const academyModules: Module[] = [m1, m2, m3, m4, m5];
+export const academyModules: Module[] = [m1, m2, m3, m4, m5, m6, m7, m8, m9, m10];
 
 /** Modules planned for a later phase (shown as "coming soon"). */
-export const academyUpcoming: { number: number; title: string; phase: number }[] = [
-  { number: 6, title: 'Workflows, the Assistant and Agent Skills', phase: 3 },
-  { number: 7, title: 'DeepJudge inside CoCounsel Legal', phase: 3 },
-  { number: 8, title: 'Security and permissions', phase: 3 },
-  { number: 9, title: 'The admin view', phase: 3 },
-  { number: 10, title: 'Teaching DeepJudge', phase: 3 },
-];
+export const academyUpcoming: { number: number; title: string; phase: number }[] = [];

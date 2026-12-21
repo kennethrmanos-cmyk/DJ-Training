@@ -43,6 +43,8 @@ export interface PlanItem {
   fixedDate?: string;
   /** Ticked automatically when these modules are complete (all lessons read and the quiz passed). */
   moduleIds?: string[];
+  /** Ticked automatically when this badge is earned (e.g. the Search Pro badge). */
+  badgeId?: string;
 }
 
 /** A learning track (a Level or the DeepJudge Academy). Lessons arrive in later phases. */

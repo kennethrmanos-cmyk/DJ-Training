@@ -23,6 +23,8 @@ export interface SessionSources {
   nextTicket: () => ActivityRef | null;
   shift: () => ActivityRef | null;
   nextInterviewDrill: () => ActivityRef | null;
+  /** Next Search Simulator challenge or puzzle (Phase 3+). */
+  nextSimulator?: () => ActivityRef | null;
 }
 
 export interface SessionInput {
@@ -108,7 +110,8 @@ export function buildSession(input: SessionInput): DailySession {
     drafts.push(shift ? fromRef('shift', shift) : cards(other, 15));
     const drill = sources.nextInterviewDrill();
     drafts.push(drill ? fromRef('interview', drill) : quiz(weakest === 'deepjudge' ? other : weakest, 10));
-    drafts.push(cards('deepjudge', 10));
+    const sim = sources.nextSimulator?.();
+    drafts.push(sim ? fromRef('simulator', { ...sim, minutes: 10 }) : cards('deepjudge', 10));
   }
 
   ensureDeepJudgeHalf(drafts);
