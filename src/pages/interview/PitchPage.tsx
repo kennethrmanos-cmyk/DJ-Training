@@ -7,7 +7,7 @@ import { useSignedIn } from '../../state/useCards';
 import { usePrivate } from '../../state/PrivateContent';
 import { getEntry, setEntry } from '../../lib/progress';
 import { rateDrill, ratingFor } from '../../lib/interview';
-import { Rating, Timer, useCountdown } from '../../components/interview/DrillKit';
+import { Rating, Timer, TimerControls, useCountdown } from '../../components/interview/DrillKit';
 import { Card, DeviceTag } from '../../components/ui';
 
 export const PITCH_DRILL = 'pitch-delivery';
@@ -82,9 +82,7 @@ export default function PitchPage() {
           <>
             <div className="row-between">
               <Timer left={timer.left} />
-              <button className="btn btn-sm" onClick={timer.running ? timer.stop : timer.start}>
-                {timer.running ? 'Pause' : timer.left === 90 ? 'Start' : 'Resume'}
-              </button>
+              <TimerControls timer={timer} small />
             </div>
             <ol className="lesson-list">
               {full.map((t, i) => (

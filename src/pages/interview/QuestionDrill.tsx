@@ -6,7 +6,7 @@ import { usePrivate } from '../../state/PrivateContent';
 import { answerKey, rateDrill, ratingFor, starKey } from '../../lib/interview';
 import { getEntry } from '../../lib/progress';
 import { markStepDone } from '../../lib/activity';
-import { MicButton, Rating, Timer, useCountdown } from '../../components/interview/DrillKit';
+import { MicButton, Rating, Timer, TimerControls, useCountdown } from '../../components/interview/DrillKit';
 import { useInterviewQuestions } from '../../state/useFirm';
 import { useSignedIn } from '../../state/useCards';
 
@@ -68,15 +68,7 @@ function QuestionDrill() {
         <section className="card">
           <div className="row-between">
             <Timer left={timer.left} />
-            {!timer.running ? (
-              <button className="btn" onClick={timer.start}>
-                {timer.left === 120 ? 'Start 2-minute timer' : 'Resume'}
-              </button>
-            ) : (
-              <button className="btn btn-secondary" onClick={timer.stop}>
-                Pause
-              </button>
-            )}
+            <TimerControls timer={timer} startLabel="Start 2-minute timer" />
           </div>
           <p className="muted small">Answer out loud, or type or dictate your answer. Aim to finish before the timer runs out.</p>
           <textarea className="textarea" rows={7} value={answer} onChange={(e) => setAnswer(e.target.value)} aria-label="Your answer" />

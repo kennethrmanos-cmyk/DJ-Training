@@ -5,7 +5,7 @@ import { useProgress } from '../../state/ProgressContext';
 import { answerKey, rateDrill, ratingFor } from '../../lib/interview';
 import { getEntry } from '../../lib/progress';
 import { markStepDone } from '../../lib/activity';
-import { MicButton, Rating, Timer, useCountdown } from '../../components/interview/DrillKit';
+import { MicButton, Rating, Timer, TimerControls, useCountdown } from '../../components/interview/DrillKit';
 
 export default function ExplainerDrill() {
   const { progress, update } = useProgress();
@@ -28,15 +28,7 @@ export default function ExplainerDrill() {
         <p>{explainer.prompt}</p>
         <div className="row-between">
           <Timer left={timer.left} />
-          {!timer.running ? (
-            <button className="btn" onClick={timer.start}>
-              {timer.left === 60 ? 'Start 60 seconds' : 'Resume'}
-            </button>
-          ) : (
-            <button className="btn btn-secondary" onClick={timer.stop}>
-              Pause
-            </button>
-          )}
+          <TimerControls timer={timer} startLabel="Start 60 seconds" />
         </div>
         <textarea className="textarea" rows={6} value={answer} onChange={(e) => setAnswer(e.target.value)} aria-label="Your explanation" />
         <div className="row">

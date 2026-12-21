@@ -13,6 +13,7 @@ export function useCountdown(seconds: number) {
   return {
     left,
     running,
+    total: seconds,
     start: () => setRunning(true),
     stop: () => setRunning(false),
     reset: (s = seconds) => {
@@ -29,6 +30,30 @@ export function Timer({ left }: { left: number }) {
     <span className={`timer ${left < 0 ? 'over' : ''}`} role="timer" aria-live="off">
       {txt}
     </span>
+  );
+}
+
+/** Start / Pause / Resume, plus Reset once the timer has moved. */
+export function TimerControls({ timer, startLabel = 'Start', small = false }: { timer: ReturnType<typeof useCountdown>; startLabel?: string; small?: boolean }) {
+  const sz = small ? ' btn-sm' : '';
+  const fresh = timer.left === timer.total;
+  return (
+    <div className="row">
+      {timer.running ? (
+        <button type="button" className={`btn btn-secondary${sz}`} onClick={timer.stop}>
+          Pause
+        </button>
+      ) : (
+        <button type="button" className={`btn${sz}`} onClick={timer.start}>
+          {fresh ? startLabel : 'Resume'}
+        </button>
+      )}
+      {!fresh && (
+        <button type="button" className={`btn btn-secondary${sz}`} onClick={() => timer.reset()}>
+          Reset
+        </button>
+      )}
+    </div>
   );
 }
 

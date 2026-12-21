@@ -9,7 +9,7 @@ import { useInterviewer } from '../../state/useInterviewer';
 import { loadMock, mockStepsDone, newMock, readiness, saveMock, type MockState } from '../../lib/mock';
 import { rateDrill, starKey } from '../../lib/interview';
 import { AREA_LABELS } from '../../lib/scoring';
-import { MicButton, Rating, Timer, useCountdown } from '../../components/interview/DrillKit';
+import { MicButton, Rating, Timer, TimerControls, useCountdown } from '../../components/interview/DrillKit';
 import { Card, DeviceTag, ProgressBar } from '../../components/ui';
 import { useInterviewQuestions } from '../../state/useFirm';
 
@@ -176,11 +176,7 @@ export function MockQuestionsPage() {
       <h1 className="h-small">{q.question}</h1>
       {rated === null ? (
         <section className="card">
-          {!timer.running && (
-            <button className="btn" onClick={timer.start}>
-              {timer.left === 120 ? 'Start 2-minute timer' : 'Resume'}
-            </button>
-          )}
+          <TimerControls timer={timer} startLabel="Start 2-minute timer" />
           <p className="muted small">Answer out loud as if you were in the room. Type or dictate notes if it helps.</p>
           <textarea className="textarea" rows={5} value={answer} onChange={(e) => setAnswer(e.target.value)} aria-label="Your answer" />
           <MicButton onText={(t) => setAnswer((a) => (a ? `${a} ${t}` : t))} />
