@@ -240,8 +240,8 @@ export default function SearchScreen(props: SearchScreenProps) {
           {showFilters && (
             <div className="stack-sm">
               <div>
-                <h3 className="sim-facet-title">Date created</h3>
-                <select value={state.date} disabled={readOnly} onChange={(e) => set({ date: e.target.value as DateRange })}>
+                <h2 className="sim-facet-title" id="sim-date-label">Date created</h2>
+                <select aria-labelledby="sim-date-label" value={state.date} disabled={readOnly} onChange={(e) => set({ date: e.target.value as DateRange })}>
                   {(Object.keys(DATE_LABELS) as DateRange[]).map((d) => (
                     <option key={d} value={d}>
                       {DATE_LABELS[d]}

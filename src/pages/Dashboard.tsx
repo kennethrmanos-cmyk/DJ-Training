@@ -59,6 +59,7 @@ export default function Dashboard() {
 
   return (
     <div className="stack">
+      <h1 className="sr-only">Home</h1>
       {signedIn ? (
       <section className="hero">
         <div className="hero-label">Second-round interview · the firm</div>
@@ -130,12 +131,6 @@ export default function Dashboard() {
               ))}
             </ol>
             {session.steps.every((s) => s.done) && <p className="good">Session complete. Nice work. Anything more today is a bonus.</p>}
-            {CURRENT_PHASE < 4 && (
-              <p className="muted small">
-                Tickets and interview drills join these sessions in Phase 4; until then those slots use flashcards and quizzes. At
-                least half of every session is DeepJudge.
-              </p>
-            )}
           </>
         ) : (
           <p className="muted small">Pick one and I'll build today's session to fit. No time today? That's fine: the plan rebalances.</p>

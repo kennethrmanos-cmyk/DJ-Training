@@ -176,7 +176,7 @@ function RolePlayPage() {
   return (
     <div className="stack">
       <div className="row-between">
-        <span className="small muted">{rp.title}</span>
+        <h1 className="small muted rp-title">{rp.title}</h1>
         <span className="tag">{MOOD[node!.mood]}</span>
       </div>
       {turns.length > 0 && !picked && (

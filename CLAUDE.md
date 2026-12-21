@@ -66,6 +66,10 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 - `MOCK_DAYS` (the last three days) are focus days in the planner; their pinned items are role plays, rapid-fire and the tech-admin answer.
 - `content.test.ts` also fails on personal names (interviewers, employer, home town) in public content.
 
+## Accessibility
+- Keep text contrast at 4.5:1 or better (the accent teal is `#0b786a`; don't lighten it). Every page needs one `h1` (use `.sr-only` if it shouldn't show). Label every form control. Interactive elements keep the global `:focus-visible` outline.
+- Don't put `aria-label` on a button whose visible text differs from it.
+
 ## Conventions
 - Flashcard ids are prefixed by deck: `dj-`, `legal-`, `tech-`, `support-` (used to find a card's area).
 - Activities launched from a daily session get `?step=<id>`; call `markStepDone` when finished. Use `setResume` and `clearResume` for "Continue where you left off".
@@ -79,4 +83,4 @@ The repo is public (free GitHub Pages). Personal interview content — STAR answ
 3. ✅ Search Simulator and Academy 6–10.
 4. ✅ Ticket Desk (30+ tickets, at least 70% DeepJudge, 24-hour response standard), plus Interview Prep question bank, 60-second explainer and demo script.
 5. ✅ Learning path Levels 1–4, 160 flashcards, 13 role plays, 38 technical rapid-fire questions, pitch builder, 30-60-90, questions to ask, final exam, mock interview day; the last three days focus on role plays, rapid-fire and the tech-admin answer.
-6. Polish, accessibility, fact-check, README on adding content.
+6. ✅ Polish: WCAG 2.2 AA pass (axe-core: 0 violations on every screen, phone and desktop), skip link, darker teal for contrast, fact-check against the brief, firm-neutral README with a content guide.

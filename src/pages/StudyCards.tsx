@@ -96,7 +96,7 @@ export default function StudyCards() {
       <button
         className={`flashcard ${flipped ? 'flipped' : ''}`}
         onClick={() => setFlipped((f) => !f)}
-        aria-label={flipped ? 'Card back. Tap to see the term.' : 'Card front. Tap to see the answer.'}
+        aria-pressed={flipped}
       >
         {!flipped ? (
           <span className="fc-front">

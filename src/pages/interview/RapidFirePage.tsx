@@ -170,7 +170,7 @@ function RapidRound() {
       </div>
       <ProgressBar value={pos / questions.length} label="Round progress" />
       <section className="card">
-        <p className="question">{q.question}</p>
+        <h1 className="h-small question">{q.question}</h1>
         <p className="small muted">Answer out loud now, in about {SECONDS} seconds.</p>
       </section>
       {!shown ? (

@@ -55,6 +55,17 @@ export default function App() {
   return (
     <div className="shell">
       <header className="topbar">
+        {/* Keyboard users can jump past the navigation. (A plain #main link would change the hash route.) */}
+        <a
+          href="#/"
+          className="skip-link"
+          onClick={(e) => {
+            e.preventDefault();
+            document.getElementById('main')?.focus();
+          }}
+        >
+          Skip to main content
+        </a>
         <NavLink to="/" className="brand">
           <span className="brand-mark">DJ</span>
           <span className="brand-text">
@@ -73,7 +84,7 @@ export default function App() {
         ))}
       </nav>
 
-      <main className="main">
+      <main className="main" id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/plan" element={<PlanPage />} />

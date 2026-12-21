@@ -3,7 +3,7 @@
   --navy: #14284b;
   --navy-2: #1f3a68;
   --navy-soft: #e8edf6;
-  --accent: #0f8f7e; /* teal: the one accent color */
+  --accent: #0b786a; /* teal: the one accent color (darkened in Phase 6 to pass WCAG AA as text) */
   --accent-soft: #e2f4f1;
   --bg: #f4f6fa;
   --surface: #ffffff;
@@ -189,7 +189,8 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Plan ---------- */
 .day.today { border: 2px solid var(--accent); }
-.day.past { opacity: 0.65; }
+.day.past { background: var(--bg); border-style: dashed; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 .plan-items { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .check-row { display: flex; gap: 0.6rem; align-items: flex-start; min-height: var(--tap); }
@@ -414,3 +415,10 @@ ul.mock-steps, ul.mock-steps ul { list-style: none; padding-left: 0; }
 .mock-steps .tag { margin-left: 0.4rem; }
 .big-number { font-size: 2.4rem; font-weight: 800; color: var(--navy); margin: 0.2rem 0 0.6rem; }
 .warn-text { color: var(--bad); font-weight: 600; }
+
+/* ---------- Phase 6: accessibility ---------- */
+.skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 100; background: var(--surface); color: var(--navy); padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; }
+.skip-link:focus { top: 0.5rem; }
+main:focus { outline: none; }
+h2.sim-facet-title { font-size: inherit; }
+h1.rp-title { font-size: 0.85rem; font-weight: 400; margin: 0; }
